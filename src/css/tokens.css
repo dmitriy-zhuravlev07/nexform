@@ -1,0 +1,35 @@
+:root {
+  /* color */
+  --bg: #08090a;
+  --bg-rgb: 8 9 10;
+  --panel: #0c0e10; /* card / sheet fill, between --bg and --bg-2 */
+  --bg-2: #0f1113;
+  --bg-3: #161a1d;
+  --line: #22262a;
+  --line-2: #33393e;
+  --text: #e8eae6;
+  --text-rgb: 232 234 230;
+  --muted: #7c8580;
+  --dim: #4a514d;
+  --accent: #e6ff2e;
+  --accent-rgb: 230 255 46;
+  --danger: #ff2e4d;
+  --danger-rgb: 255 46 77;
+  --ok: #2ef2d0;
+  --ok-rgb: 46 242 208;
+
+  /* type */
+  --f-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --f-ui: "Rajdhani", "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* layout */
+  --pad: clamp(16px, 2.4vw, 40px);
+  --header-h: 72px;
+  --cut: 14px;
+  --cut-sm: 8px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}

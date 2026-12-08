@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spec sheet — NEXFORM</title>
+    <meta name="description" content="NEXFORM spec sheet — stats, hard numbers, parts and install window of a single implant." />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="canonical" href="%VITE_SITE_URL%/implant/" />
+    <!-- social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEXFORM" />
+    <meta property="og:title" content="Spec sheet — NEXFORM" />
+    <meta property="og:description" content="NEXFORM spec sheet — stats, hard numbers, parts and install window of a single implant." />
+    <meta property="og:url" content="%VITE_SITE_URL%/implant/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/assets/og/og-vault.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Vault: the full Drop 01 implant inventory with filters by system and tier" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Spec sheet — NEXFORM" />
+    <meta name="twitter:description" content="NEXFORM spec sheet — stats, hard numbers, parts and install window of a single implant." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/assets/og/og-vault.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <!-- page transition: paint covered when we arrive through one (see src/js/transit.js) -->
+    <script>try{sessionStorage.getItem('nxf-transit')&&document.documentElement.classList.add('is-transit')}catch(e){}</script>
+    <style>html.is-transit::after{content:"";position:fixed;inset:0;z-index:99;background:#08090a}</style>
+    <!-- hide the raw markup until the stylesheet is in (dev injects CSS from JS); main.js adds .is-ready -->
+    <style>html{background:#08090a}html:not(.is-ready) body{visibility:hidden}</style>
+    <script>setTimeout(function(){document.documentElement.classList.add('is-ready')},4000)</script>
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-page="implant">
+    <!-- ───────── SVG defs ───────── -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="fx-rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx="-6" dy="0" result="r2" />
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+          <feOffset in="gb" dx="5" dy="0" result="gb2" />
+          <feBlend in="r2" in2="gb2" mode="screen" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- ───────── Global FX ───────── -->
+    <div class="fx-screen" aria-hidden="true">
+      <div class="fx-noise"></div>
+      <div class="fx-scan"></div>
+      <div class="fx-roll"></div>
+      <div class="fx-vignette"></div>
+    </div>
+    <div class="fx-drop" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor__dot"><span class="cursor__meta" data-cursor-meta>0000:0000</span></div>
+    </div>
+
+    <!-- ───────── Header ───────── -->
+    <header class="header" data-header>
+      <a class="brand" href="/" aria-label="NEXFORM home">
+        <svg class="brand__mark" viewBox="218 212 818 836">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+        <span class="brand__word">NEXFORM<sup>®</sup></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="key" type="button" data-nav-step="-1" aria-label="Previous page" title="Previous page (Q)">Q</button>
+        <a class="nav__link" href="/">Home</a>
+        <a class="nav__link is-active" href="/vault/">Vault</a>
+        <a class="nav__link" href="/map/">Map</a>
+        <a class="nav__link" href="/lab/">Lab</a>
+        <button class="key" type="button" data-nav-step="1" aria-label="Next page" title="Next page (E)">E</button>
+      </nav>
+      <div class="header__right">
+        <span class="status">Link online</span>
+        <a class="btn btn--primary btn--sm chamfer" href="/#reserve">
+          <span class="btn__label">Reserve</span>
+        </a>
+      </div>
+      <span class="header__line"></span>
+    </header>
+
+    <main class="im" data-im>
+      <!-- ───────── HERO ───────── -->
+      <section class="im__hero">
+        <div class="im__bg" aria-hidden="true">
+          <span class="im__bgword" data-im-f="bgword"></span>
+          <span class="im__bgline im__bgline--h"></span>
+          <span class="im__bgline im__bgline--v"></span>
+          <span class="cross im__cross im__cross--a"></span>
+          <span class="cross im__cross im__cross--b"></span>
+          <span class="cross im__cross im__cross--c"></span>
+          <span class="im__side mono"><b data-im-f="side"></b><i></i>Spec sheet // rev 2086.06</span>
+        </div>
+        <nav class="im__crumbs mono" aria-label="Breadcrumbs">
+          <a href="/vault/">Vault</a><i>/</i><a data-im-crumb-group href="/vault/"></a><i>/</i><b data-im-f="code"></b>
+        </nav>
+
+        <div class="im__hero-grid">
+          <div class="im__intro">
+            <p class="hud-label" data-im-f="label"></p>
+            <h1 class="im__title" data-im-f="name"></h1>
+            <p class="im__line" data-im-f="line"></p>
+            <dl class="im__meta mono">
+              <div><dt>System</dt><dd data-im-f="system"></dd></div>
+              <div><dt>Slot</dt><dd data-im-f="slot"></dd></div>
+              <div><dt>Build</dt><dd data-im-f="mk"></dd></div>
+            </dl>
+
+            <div class="im__tiers" role="radiogroup" aria-label="Tier" data-im-tiers></div>
+
+            <div class="im__buy">
+              <div class="im__price">
+                <span class="mono">Price // per unit</span>
+                <b><span data-im-f="price"></span><small class="mono">CR</small></b>
+              </div>
+              <div class="im__ctas">
+                <a class="btn btn--primary chamfer" href="/#reserve"><span class="btn__label">Reserve this chrome</span></a>
+                <a class="btn btn--ghost chamfer" data-im-f="vault" href="/vault/"><span class="btn__stripes"></span><span class="btn__label">Compare in vault</span></a>
+              </div>
+            </div>
+          </div>
+
+          <figure class="im__stage" aria-hidden="true">
+            <span class="im__stage-grid"></span>
+            <span class="im__stage-glow"></span>
+            <svg class="im__ring" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="49.5" class="im__ring-base" />
+              <circle cx="50" cy="50" r="49.5" class="im__ring-arc" pathLength="100" />
+              <circle cx="50" cy="50" r="46" class="im__ring-dash" />
+              <circle cx="50" cy="50" r="32" class="im__ring-inner" />
+            </svg>
+            <span class="im__corners"><i></i><i></i><i></i><i></i></span>
+            <img data-im-f="img" src="" width="1000" height="1000" alt="" />
+            <span class="im__scan"></span>
+            <span class="im__pins" data-im-pins></span>
+            <span class="im__ruler mono"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 mm</span></span>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ───────── HARD NUMBERS ───────── -->
+      <section class="im__sec" aria-labelledby="im-specs-title">
+        <header class="sec-head">
+          <div>
+            <p class="hud-label" data-scramble>01 // Datasheet</p>
+            <h2 class="im__h2" id="im-specs-title"><span class="tex">Hard</span> <span class="tex tex--accent">numbers.</span></h2>
+          </div>
+        </header>
+        <div class="im__numbers">
+          <div class="im__gauges chamfer">
+            <p class="im__gauges-head mono"><span>Performance // bench run</span><span>Rank in drop_01</span></p>
+            <dl data-im-stats></dl>
+          </div>
+          <dl class="im__sheet mono" data-im-sheet></dl>
+        </div>
+      </section>
+
+      <!-- ───────── INSTALL WINDOW ───────── -->
+      <section class="im__sec" aria-labelledby="im-install-title">
+        <header class="sec-head">
+          <div>
+            <p class="hud-label" data-scramble>02 // Install_window</p>
+            <h2 class="im__h2" id="im-install-title"><span class="tex">Chair</span> <span class="tex tex--accent">time.</span></h2>
+          </div>
+        </header>
+        <div class="im__install-grid">
+          <div class="im__install" data-im-install></div>
+          <figure class="im__log chamfer" data-im-log></figure>
+        </div>
+      </section>
+
+      <!-- ───────── TIER LADDER ───────── -->
+      <section class="im__sec" aria-labelledby="im-ladder-title">
+        <header class="sec-head">
+          <div>
+            <p class="hud-label" data-scramble>03 // Tier_ladder</p>
+            <h2 class="im__h2" id="im-ladder-title"><span class="tex">Pick your</span> <span class="tex tex--accent">tier.</span></h2>
+          </div>
+        </header>
+        <div class="im__ladder" data-im-ladder></div>
+      </section>
+
+      <!-- ───────── OTHER LINES ───────── -->
+      <section class="im__sec" aria-labelledby="im-more-title">
+        <header class="sec-head">
+          <div>
+            <p class="hud-label" data-scramble>04 // Other_lines</p>
+            <h2 class="im__h2" id="im-more-title"><span class="tex">Rest of</span> <span class="tex tex--accent">the drop.</span></h2>
+          </div>
+        </header>
+        <div class="im__more" data-im-more></div>
+      </section>
+    </main>
+
+    <footer class="ft" data-ft>
+      <div class="ft__top">
+        <div class="ft__brand">
+          <a class="brand" href="/" aria-label="NEXFORM home">
+            <svg class="brand__mark" viewBox="218 212 818 836" aria-hidden="true">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+            <span class="brand__word">NEXFORM</span>
+          </a>
+          <p class="ft__tag">Street-grade chrome.<br />Clinic-grade precision.</p>
+          <span class="status">All systems nominal</span>
+        </div>
+
+        <nav class="ft__col" aria-label="Site">
+          <p class="ft__col-title mono">Navigate</p>
+          <a href="/">Home</a>
+          <a href="/vault/">Vault</a>
+          <a href="/map/">Map</a>
+          <a href="/lab/">Lab</a>
+        </nav>
+        <nav class="ft__col" aria-label="Support">
+          <p class="ft__col-title mono">Support</p>
+          <a href="/map/">Find a ripper</a>
+          <a href="/support/#warranty">Warranty &amp; recalls</a>
+          <a href="/support/#firmware">Firmware patches</a>
+          <a href="/support/#repossession">Repossession FAQ</a>
+        </nav>
+        <nav class="ft__col" aria-label="Signal">
+          <p class="ft__col-title mono">Signal</p>
+          <a href="/line/">Encrypted line</a>
+          <a href="/logs/">Street logs</a>
+          <a href="/lab/#archive">The archive</a>
+        </nav>
+
+        <button class="ft__up" type="button" data-ft-up aria-label="Back to top">
+          <span class="mono">Back to top</span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h12M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+        </button>
+      </div>
+
+      <div class="ft__bottom mono">
+        <span>© 2086 NEXFORM Biotech // Obsidian Bay // All bodies reserved</span>
+        <span>Concept project — fictional brand, portfolio work</span>
+        <span data-ft-clock>LOCAL 00:00:00</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

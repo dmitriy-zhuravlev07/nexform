@@ -1,0 +1,127 @@
+/* ═════════════ FOOTER ═════════════ */
+.ft {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.4));
+  padding: 64px var(--pad) 0;
+  overflow: hidden;
+}
+
+.ft__top {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)) auto;
+  gap: 40px;
+  align-items: start;
+}
+.ft__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.ft__tag {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.ft__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ft__col-title {
+  margin-bottom: 6px;
+  font-size: 10px;
+  color: var(--dim);
+}
+.ft__col a {
+  position: relative;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s, transform 0.3s var(--ease-out);
+}
+.ft__col a::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  background: var(--accent);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.25s var(--ease-out);
+}
+.ft__col a:hover {
+  color: var(--text);
+  transform: translateX(14px);
+}
+.ft__col a:hover::before {
+  transform: rotate(45deg) scale(1);
+}
+
+.ft__up {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.ft__up .mono {
+  font-size: 11px;
+}
+.ft__up svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(-90deg);
+  transition: transform 0.3s var(--ease-out);
+}
+.ft__up:hover {
+  color: var(--accent);
+}
+.ft__up:hover svg {
+  transform: rotate(-90deg) translateX(4px);
+}
+
+.ft__bottom {
+  margin-top: 64px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  color: var(--dim);
+}
+
+@media (max-width: 1100px) {
+  .ft__top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ft__brand {
+    grid-column: 1 / -1;
+  }
+  .ft__up {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .ft {
+    padding-top: 48px;
+  }
+  .ft__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  .ft__bottom {
+    flex-direction: column;
+  }
+}

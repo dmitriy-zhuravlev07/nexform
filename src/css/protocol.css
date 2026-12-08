@@ -1,0 +1,531 @@
+/* ═════════════ INSTALL PROTOCOL ═════════════ */
+.pr {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding: calc(var(--header-h) + 48px) var(--pad) 120px;
+}
+.pr::before {
+  content: "04";
+  position: absolute;
+  right: var(--pad);
+  top: calc(var(--header-h) - 0.1em);
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 34vh;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line);
+  pointer-events: none;
+}
+
+/* ───── head ───── */
+.pr__title {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(48px, 5vw, 96px);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.pr__title .tex--accent {
+  --tex-color: var(--accent);
+}
+
+/* ───── layout ───── */
+.pr__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 96px);
+  margin-top: 64px;
+}
+
+/* ───── braindance screen ───── */
+.pr__media {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+  align-self: start;
+}
+.pr__screen {
+  --c: 18px;
+  --fill: #000;
+  --border: var(--line-2);
+  aspect-ratio: 16 / 10;
+  max-height: calc(100svh - var(--header-h) - 110px);
+  width: 100%;
+  overflow: hidden;
+}
+.pr__shots {
+  position: absolute;
+  inset: 1px;
+  clip-path: inherit;
+}
+.pr__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0s 0.55s, transform 6s linear;
+}
+.pr__shot.is-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0s, transform 6s linear;
+}
+.pr__hud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 20px 14px 26px;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.65), transparent 22%, transparent 78%, rgb(0 0 0 / 0.7)),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.02) 0 1px, transparent 1px 3px);
+}
+.pr__hud .mono {
+  font-size: 10px;
+  color: rgb(var(--text-rgb) / 0.75);
+}
+.pr__hud-top,
+.pr__hud-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.pr__hud-bottom b {
+  font-weight: 500;
+  color: var(--accent);
+}
+.pr__rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--danger) !important;
+}
+.pr__rec::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: blink 1.2s steps(2, jump-none) infinite;
+}
+
+/* timeline under the top bar */
+.pr__timeline {
+  position: absolute;
+  left: 26px;
+  right: 20px;
+  top: 40px;
+  height: 16px;
+}
+.pr__tl-marks {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.35) 0 1px, transparent 1px 12px);
+}
+.pr__tl-seg {
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  left: calc(var(--a) * 100% + 2px);
+  width: calc((var(--b) - var(--a)) * 100% - 4px);
+  background: rgb(255 255 255 / 0.14);
+  transition: background-color 0.3s;
+}
+.pr__tl-seg:nth-child(2) { --k: var(--accent); }
+.pr__tl-seg:nth-child(3) { --k: var(--danger); }
+.pr__tl-seg:nth-child(4) { --k: var(--ok); }
+.pr__tl-seg.is-on {
+  background: var(--k);
+}
+.pr__playhead {
+  position: absolute;
+  top: -3px;
+  bottom: -46px;
+  left: 0;
+  width: 1px;
+  background: var(--text);
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.6);
+}
+.pr__playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  border: 4.5px solid transparent;
+  border-top: 6px solid var(--text);
+}
+
+/* centre brackets */
+.pr__aim {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 22%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  --k: rgb(255 255 255 / 0.55);
+  background:
+    linear-gradient(var(--k), var(--k)) top left / 16px 1px no-repeat,
+    linear-gradient(var(--k), var(--k)) top left / 1px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) top right / 16px 1px no-repeat,
+    linear-gradient(var(--k), var(--k)) top right / 1px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom left / 16px 1px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom left / 1px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom right / 16px 1px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom right / 1px 16px no-repeat;
+}
+.pr__aim::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  translate: -50% -50%;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.pr__flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(to bottom, transparent 30%, rgb(var(--accent-rgb) / 0.5) 30% 33%, transparent 33% 61%, rgb(var(--danger-rgb) / 0.45) 61% 63%, transparent 63%),
+    rgb(255 255 255 / 0.06);
+  mix-blend-mode: screen;
+}
+
+.pr__legend {
+  display: flex;
+  gap: 22px;
+  margin-top: 14px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.pr__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pr__legend i {
+  width: 14px;
+  height: 3px;
+  background: var(--k);
+}
+
+/* ───── steps ───── */
+.pr__steps {
+  --p: 0;
+  position: relative;
+  list-style: none;
+  padding-left: 36px;
+}
+/* vertical rail with progress */
+.pr__steps::before,
+.pr__steps::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 0;
+  width: 1px;
+}
+.pr__steps::before {
+  background: var(--line);
+}
+.pr__steps::after {
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(var(--p));
+}
+
+.pr__step {
+  position: relative;
+  min-height: 62svh;
+  padding-bottom: 72px;
+  opacity: 0.32;
+  transition: opacity 0.5s var(--ease-out);
+}
+.pr__step:last-child {
+  min-height: 0;
+  padding-bottom: 0;
+}
+.pr__step.is-active {
+  opacity: 1;
+}
+/* node on the rail */
+.pr__step::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 0.4em;
+  font-size: clamp(64px, 5.4vw, 108px);
+  width: 9px;
+  height: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  transform: rotate(45deg);
+  z-index: 1;
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.pr__step.is-active::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.7);
+}
+
+/* number + title on one line, same size */
+.pr__step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.22em;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(64px, 5.4vw, 108px);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.pr__step-num {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line-2);
+  transition: -webkit-text-stroke-color 0.4s;
+}
+.pr__step.is-active .pr__step-num {
+  -webkit-text-stroke-color: var(--accent);
+}
+
+/* spec strip — HUD readout instead of a subtitle tag */
+.pr__spec {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  max-width: 520px;
+  margin: 24px 0 0;
+  border: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.015);
+}
+.pr__spec::before,
+.pr__spec::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--accent);
+}
+.pr__spec::before {
+  left: -1px;
+  top: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.pr__spec::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+.pr__spec > div {
+  padding: 10px 18px 11px;
+}
+.pr__spec > div + div {
+  border-left: 1px solid var(--line);
+}
+.pr__spec dt {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.pr__spec dd {
+  margin: 4px 0 0;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pr__spec > div:first-child dd {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  line-height: 0.9;
+}
+
+.pr__step-img {
+  display: none;
+}
+.pr__step-text {
+  margin-top: 20px;
+  max-width: 480px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* checklist — three tiles that complete when the step runs */
+.pr__checks {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 560px;
+  margin-top: 26px;
+}
+.pr__check {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color 0.4s calc(var(--i) * 0.18s + 0.3s);
+}
+.pr__check-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+  color: var(--dim);
+}
+.pr__check-state {
+  display: grid;
+}
+.pr__check-state span {
+  grid-area: 1 / 1;
+  text-align: right;
+  transition: opacity 0.2s calc(var(--i) * 0.18s + 0.6s);
+}
+.pr__check-state span:last-child {
+  color: var(--ok);
+  opacity: 0;
+}
+.pr__check-label {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pr__check-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.6s var(--ease-out) calc(var(--i) * 0.18s + 0.15s);
+}
+.pr__step.is-done .pr__check {
+  border-color: rgb(var(--accent-rgb) / 0.22);
+}
+.pr__step.is-done .pr__check-bar {
+  transform: scaleX(1);
+}
+.pr__step.is-done .pr__check-state span:first-child {
+  opacity: 0;
+}
+.pr__step.is-done .pr__check-state span:last-child {
+  opacity: 1;
+}
+
+/* ───── responsive ───── */
+@media (max-width: 900px) {
+  .pr {
+    padding: 84px var(--pad) 80px;
+  }
+  .pr::before {
+    font-size: 180px;
+    top: 40px;
+  }
+  .pr__grid {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+  .pr__media {
+    display: none;
+  }
+  .pr__steps {
+    padding-left: 26px;
+  }
+  .pr__step {
+    min-height: 0;
+    padding-bottom: 56px;
+    opacity: 1;
+  }
+  .pr__step::before {
+    left: -30px;
+    font-size: 56px;
+  }
+  .pr__step-head {
+    font-size: 56px;
+  }
+  .pr__checks {
+    grid-template-columns: 1fr;
+  }
+  .pr__spec {
+    grid-template-columns: auto 1fr;
+  }
+  .pr__spec > div:last-child {
+    display: none;
+  }
+  .pr__spec dd {
+    white-space: normal;
+  }
+  .pr__step-img {
+    --c: 12px;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    margin-top: 18px;
+    background: #000;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  }
+  .pr__step-text {
+    font-size: 17px;
+  }
+}
+
+/* phones: the outlined section number only crowds the title */
+@media (max-width: 760px) {
+  .pr::before {
+    display: none;
+  }
+}
+
+/* tablets / small laptops: the step facts wrap instead of running off the edge */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .pr__spec {
+    max-width: 100%;
+  }
+  .pr__spec > div {
+    min-width: 0;
+    padding: 9px 12px 10px;
+  }
+  .pr__spec dd {
+    font-size: 14px;
+    white-space: normal;
+  }
+}

@@ -1,0 +1,96 @@
+/* ═════════════ PAGE TRANSITION ═════════════ */
+/* sits above everything but the cursor (100) and the boot screen (200) */
+.pt {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pt.is-on {
+  visibility: visible;
+  pointer-events: auto;
+}
+.pt__slices {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+}
+.pt__slices i {
+  position: relative;
+  background: var(--bg);
+}
+/* hairline between bands, like the boot screen */
+.pt__slices i::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  opacity: 0.5;
+}
+/* accent leading edge: only visible while a band is travelling */
+.pt__slices i::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 18px rgb(var(--accent-rgb) / 0.6);
+}
+.pt__slices i:nth-child(odd)::before {
+  right: -2px;
+}
+.pt__slices i:nth-child(even)::before {
+  left: -2px;
+}
+
+.pt__hud {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(28px, 7vh, 72px);
+  display: grid;
+  gap: 14px;
+  opacity: 0;
+}
+.pt__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--muted);
+}
+.pt__row span:first-child {
+  color: var(--text);
+}
+.pt__to {
+  min-height: 0.84em;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(56px, 10vw, 180px);
+  line-height: 0.84;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.pt__to::after {
+  content: "";
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.08em;
+  background: var(--accent);
+}
+.pt__bar {
+  position: relative;
+  height: 1px;
+  background: var(--line-2);
+}
+.pt__bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}

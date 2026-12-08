@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support — NEXFORM</title>
+    <meta name="description" content="Warranty and recalls, firmware patches and the repossession FAQ for NEXFORM implants." />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="canonical" href="%VITE_SITE_URL%/support/" />
+    <!-- social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEXFORM" />
+    <meta property="og:title" content="Support — NEXFORM" />
+    <meta property="og:description" content="Warranty and recalls, firmware patches and the repossession FAQ for NEXFORM implants." />
+    <meta property="og:url" content="%VITE_SITE_URL%/support/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/assets/og/og-home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The NEXFORM Helix Arm Mk.III reaching out of the dark next to the headline “Your next form”" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Support — NEXFORM" />
+    <meta name="twitter:description" content="Warranty and recalls, firmware patches and the repossession FAQ for NEXFORM implants." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/assets/og/og-home.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <!-- page transition: paint covered when we arrive through one (see src/js/transit.js) -->
+    <script>try{sessionStorage.getItem('nxf-transit')&&document.documentElement.classList.add('is-transit')}catch(e){}</script>
+    <style>html.is-transit::after{content:"";position:fixed;inset:0;z-index:99;background:#08090a}</style>
+    <!-- hide the raw markup until the stylesheet is in (dev injects CSS from JS); main.js adds .is-ready -->
+    <style>html{background:#08090a}html:not(.is-ready) body{visibility:hidden}</style>
+    <script>setTimeout(function(){document.documentElement.classList.add('is-ready')},4000)</script>
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-page="support">
+    <!-- ───────── SVG defs ───────── -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="fx-rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx="-6" dy="0" result="r2" />
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+          <feOffset in="gb" dx="5" dy="0" result="gb2" />
+          <feBlend in="r2" in2="gb2" mode="screen" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- ───────── Global FX ───────── -->
+    <div class="fx-screen" aria-hidden="true">
+      <div class="fx-noise"></div>
+      <div class="fx-scan"></div>
+      <div class="fx-roll"></div>
+      <div class="fx-vignette"></div>
+    </div>
+    <div class="fx-drop" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor__dot"><span class="cursor__meta" data-cursor-meta>0000:0000</span></div>
+    </div>
+
+    <!-- ───────── Header ───────── -->
+    <header class="header" data-header>
+      <a class="brand" href="/" aria-label="NEXFORM home">
+        <svg class="brand__mark" viewBox="218 212 818 836">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+        <span class="brand__word">NEXFORM<sup>®</sup></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="key" type="button" data-nav-step="-1" aria-label="Previous page" title="Previous page (Q)">Q</button>
+        <a class="nav__link" href="/">Home</a>
+        <a class="nav__link" href="/vault/">Vault</a>
+        <a class="nav__link" href="/map/">Map</a>
+        <a class="nav__link" href="/lab/">Lab</a>
+        <button class="key" type="button" data-nav-step="1" aria-label="Next page" title="Next page (E)">E</button>
+      </nav>
+      <div class="header__right">
+        <span class="status">Link online</span>
+        <a class="btn btn--primary btn--sm chamfer" href="/#reserve">
+          <span class="btn__label">Reserve</span>
+        </a>
+      </div>
+      <span class="header__line"></span>
+    </header>
+
+    <main class="tx tx--support" data-tx>
+      <!-- ───────── HEAD ───────── -->
+      <header class="tx__hero">
+        <span class="tx__bgword" aria-hidden="true">§77</span>
+        <p class="hud-label" data-scramble>Support // Fine print, explained</p>
+        <h1 class="tx__title"><span class="line"><span class="tex">After</span> <span class="tex tex--accent">care.</span></span></h1>
+        <p class="tx__lead">
+          The chrome is yours to live with. These are the rules it lives by: what the warranty covers, how patches reach you
+          and what happens when a payment goes quiet.
+        </p>
+        <nav class="tx__jump" aria-label="Sections">
+          <a class="tx__jump-card chamfer" href="#warranty"><span class="mono">01</span><b>Warranty &amp; recalls</b><i class="mono">Coverage, claims, recalls</i></a>
+          <a class="tx__jump-card chamfer" href="#firmware"><span class="mono">02</span><b>Firmware patches</b><i class="mono">Patch log, how updates land</i></a>
+          <a class="tx__jump-card chamfer" href="#repossession"><span class="mono">03</span><b>Repossession FAQ</b><i class="mono">Missed payments, your rights</i></a>
+        </nav>
+      </header>
+
+      <div class="tx__layout">
+        <aside class="tx__toc mono" aria-label="On this page">
+          <p class="tx__toc-title">On this page</p>
+          <a href="#warranty" data-toc="warranty"><span>01</span>Warranty &amp; recalls</a>
+          <a href="#firmware" data-toc="firmware"><span>02</span>Firmware patches</a>
+          <a href="#repossession" data-toc="repossession"><span>03</span>Repossession FAQ</a>
+          <div class="tx__toc-help">
+            <p>Still stuck?</p>
+            <a class="btn btn--ghost btn--sm chamfer" href="/line/"><span class="btn__stripes"></span><span class="btn__label">Open the line</span></a>
+          </div>
+        </aside>
+
+        <div class="tx__body">
+          <!-- ───────── 01 WARRANTY ───────── -->
+          <section class="tx-sec" id="warranty" aria-labelledby="tx-warranty">
+            <p class="hud-label">01 // Warranty &amp; recalls</p>
+            <h2 class="tx-sec__title" id="tx-warranty">Covered as long as <span>you are.</span></h2>
+            <p class="tx-sec__lead">
+              Every NEXFORM unit ships with a hardware warranty tied to its serial, not to your wallet. It follows the implant if
+              it moves to a new body — with paperwork.
+            </p>
+
+            <div class="tx-table" role="table" aria-label="Warranty by tier">
+              <div class="tx-table__row tx-table__row--head mono" role="row">
+                <span role="columnheader">Tier</span><span role="columnheader">Hardware</span><span role="columnheader">Firmware</span><span role="columnheader">Free re-fit</span>
+              </div>
+              <div class="tx-table__row" role="row">
+                <span role="cell" class="tx-tier tx-tier--lite">Lite</span><span role="cell">2 years</span><span role="cell">3 years</span><span role="cell">1</span>
+              </div>
+              <div class="tx-table__row" role="row">
+                <span role="cell" class="tx-tier tx-tier--core">Core</span><span role="cell">5 years</span><span role="cell">7 years</span><span role="cell">2</span>
+              </div>
+              <div class="tx-table__row" role="row">
+                <span role="cell" class="tx-tier tx-tier--apex">Apex</span><span role="cell">Lifetime*</span><span role="cell">Lifetime*</span><span role="cell">Unlimited</span>
+              </div>
+            </div>
+            <p class="tx-note mono">* Lifetime means yours, not the unit's. Terms in § 77.3.</p>
+
+            <div class="tx-faq" data-faq>
+              <details>
+                <summary>What does the warranty cover?</summary>
+                <div class="tx-faq__a">
+                  <p>Anything that fails on its own: actuators, seals, power cells, sensor drift past spec. If the fault is ours, the fix is free — parts, labour and the chair time.</p>
+                </div>
+              </details>
+              <details>
+                <summary>What voids it?</summary>
+                <div class="tx-faq__a">
+                  <p>Unlicensed firmware, third-party mods, black-clinic “tune-ups”, and anything that started with the words <em>“hold my drink”</em>. Wear from honest work never voids it.</p>
+                </div>
+              </details>
+              <details>
+                <summary>How do I file a claim?</summary>
+                <div class="tx-faq__a">
+                  <p>Walk into any NEXFORM chair with the unit still installed. We scan, we log, we fix. No forms, no hold music. If you can’t walk, call the flatline hotline and a ripper comes to you.</p>
+                </div>
+              </details>
+              <details>
+                <summary>How do recalls work?</summary>
+                <div class="tx-faq__a">
+                  <p>If a batch has a fault, every owner gets a ping on their implant’s service channel before it goes public. You book a slot, we swap the part. We do not remove and walk away — we were there for the Kessler recall, we know how that ends.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="tx-recalls">
+              <p class="tx-recalls__title mono">Recall board // live</p>
+              <ul class="mono">
+                <li><span class="is-closed">Closed</span><b>HELIX Mk.II</b>Wrist seal batch 0419 — 212 units, all re-sealed</li>
+                <li><span class="is-closed">Closed</span><b>OCULUS-5</b>Night-mode flicker — patched in firmware 5.2.1</li>
+                <li><span class="is-open">Active</span><b>STRIDE-S</b>Knee servo shim, serials S-2201…S-2340 — book a 20 min swap</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ───────── 02 FIRMWARE ───────── -->
+          <section class="tx-sec" id="firmware" aria-labelledby="tx-firmware">
+            <p class="hud-label">02 // Firmware patches</p>
+            <h2 class="tx-sec__title" id="tx-firmware">Code you can <span>read.</span></h2>
+            <p class="tx-sec__lead">
+              Every line of NEXFORM firmware is signed, audited by two rippers and published in plain text before it ships. No
+              silent updates. No ads in your optic nerve. Ever.
+            </p>
+
+            <ol class="tx-steps">
+              <li><b>Ping</b><span>Your implant gets a signed notice on its service channel. Nothing installs yet.</span></li>
+              <li><b>Read</b><span>Patch notes land in your log. You can read the diff or ask a ripper to read it to you.</span></li>
+              <li><b>Accept</b><span>You choose the moment. Updates run while you sleep and roll back on any error.</span></li>
+            </ol>
+
+            <div class="tx-log" role="table" aria-label="Recent firmware patches">
+              <div class="tx-log__row tx-log__row--head mono" role="row">
+                <span role="columnheader">Build</span><span role="columnheader">Line</span><span role="columnheader">Notes</span><span role="columnheader">Status</span>
+              </div>
+              <div class="tx-log__row" role="row">
+                <span role="cell" class="mono">SYN 4.0.2</span><span role="cell">SYNAPSE</span><span role="cell">Cuts intent lag from 44 to 40 ms. Fixes a rare déjà vu loop on cold boot.</span><span role="cell" class="mono tx-st tx-st--req">Required</span>
+              </div>
+              <div class="tx-log__row" role="row">
+                <span role="cell" class="mono">OCU 7.3.0</span><span role="cell">OCULUS</span><span role="cell">New thermal palette. Smarter glare clamp for maglev tunnels.</span><span role="cell" class="mono tx-st">Optional</span>
+              </div>
+              <div class="tx-log__row" role="row">
+                <span role="cell" class="mono">HLX 3.1.4</span><span role="cell">HELIX</span><span role="cell">Grip curve tuned for glassware. Customer requests: 1 104.</span><span role="cell" class="mono tx-st">Optional</span>
+              </div>
+              <div class="tx-log__row" role="row">
+                <span role="cell" class="mono">PLS 2.0.9</span><span role="cell">PULSE</span><span role="cell">Smoother hand-off between the core and the backup pump during sprints.</span><span role="cell" class="mono tx-st tx-st--req">Required</span>
+              </div>
+              <div class="tx-log__row" role="row">
+                <span role="cell" class="mono">STR 1.8.0</span><span role="cell">STRIDE</span><span role="cell">Pulled after testing: stairs felt “too enthusiastic”. Back next week.</span><span role="cell" class="mono tx-st tx-st--pulled">Pulled</span>
+              </div>
+            </div>
+
+            <div class="tx-faq" data-faq>
+              <details>
+                <summary>Can I stay on an old version?</summary>
+                <div class="tx-faq__a">
+                  <p>Yes, unless a patch is marked <b>Required</b> — those fix safety issues. Optional patches can wait forever. We will not nag more than once a month.</p>
+                </div>
+              </details>
+              <details>
+                <summary>What if an update goes wrong?</summary>
+                <div class="tx-faq__a">
+                  <p>Each unit keeps the last two builds. If the new one fails its self-test, it rolls back before you wake up and a ripper gets the crash log.</p>
+                </div>
+              </details>
+              <details>
+                <summary>Can I write my own firmware?</summary>
+                <div class="tx-faq__a">
+                  <p>You can read ours. Writing your own voids the warranty and, in three districts, your insurance. Ask about the open dev kit at Kessler Heights instead.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- ───────── 03 REPOSSESSION ───────── -->
+          <section class="tx-sec" id="repossession" aria-labelledby="tx-repo">
+            <p class="hud-label">03 // Repossession FAQ</p>
+            <h2 class="tx-sec__title" id="tx-repo">We don’t take <span>it back.</span></h2>
+            <p class="tx-sec__lead">
+              Corporate clinics remote-lock chrome when a payment is late. We think that is a crime with a billing department.
+              Here is exactly what happens when you fall behind with us.
+            </p>
+
+            <ol class="tx-timeline">
+              <li><span class="mono">Day 1</span><p>A quiet message. No fees yet. Life happens.</p></li>
+              <li><span class="mono">Day 30</span><p>A call from a human. We pause the plan or stretch it — your choice.</p></li>
+              <li><span class="mono">Day 90</span><p>The plan freezes. Firmware updates pause. The implant keeps working at full spec.</p></li>
+              <li><span class="mono">Never</span><p>Remote lock, throttling, ads or removal. Not on our chrome.</p></li>
+            </ol>
+
+            <div class="tx-faq" data-faq>
+              <details>
+                <summary>Can NEXFORM shut my implant off remotely?</summary>
+                <div class="tx-faq__a">
+                  <p>No. There is no kill switch in the hardware. We checked, twice, and then had the city auditor check. The report is in the Lab archive.</p>
+                </div>
+              </details>
+              <details>
+                <summary>Will a collector ever come for my arm?</summary>
+                <div class="tx-faq__a">
+                  <p>Not one of ours. If anyone shows up claiming to repossess NEXFORM chrome, they are lying. Call the flatline hotline and we will send someone large and polite.</p>
+                </div>
+              </details>
+              <details>
+                <summary>What if I want to give it back?</summary>
+                <div class="tx-faq__a">
+                  <p>Book a removal like any other install. We take it out, refit you with what you had before and credit the unit against what you owe. Your call, never ours.</p>
+                </div>
+              </details>
+              <details>
+                <summary>Do you sell my implant data to cover the debt?</summary>
+                <div class="tx-faq__a">
+                  <p>Never. Your telemetry stays on the unit and in your log. Debt does not change that, and neither does a subpoena without a judge’s signature.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="ft" data-ft>
+      <div class="ft__top">
+        <div class="ft__brand">
+          <a class="brand" href="/" aria-label="NEXFORM home">
+            <svg class="brand__mark" viewBox="218 212 818 836" aria-hidden="true">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+            <span class="brand__word">NEXFORM</span>
+          </a>
+          <p class="ft__tag">Street-grade chrome.<br />Clinic-grade precision.</p>
+          <span class="status">All systems nominal</span>
+        </div>
+
+        <nav class="ft__col" aria-label="Site">
+          <p class="ft__col-title mono">Navigate</p>
+          <a href="/">Home</a>
+          <a href="/vault/">Vault</a>
+          <a href="/map/">Map</a>
+          <a href="/lab/">Lab</a>
+        </nav>
+        <nav class="ft__col" aria-label="Support">
+          <p class="ft__col-title mono">Support</p>
+          <a href="/map/">Find a ripper</a>
+          <a href="/support/#warranty">Warranty &amp; recalls</a>
+          <a href="/support/#firmware">Firmware patches</a>
+          <a href="/support/#repossession">Repossession FAQ</a>
+        </nav>
+        <nav class="ft__col" aria-label="Signal">
+          <p class="ft__col-title mono">Signal</p>
+          <a href="/line/">Encrypted line</a>
+          <a href="/logs/">Street logs</a>
+          <a href="/lab/#archive">The archive</a>
+        </nav>
+
+        <button class="ft__up" type="button" data-ft-up aria-label="Back to top">
+          <span class="mono">Back to top</span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h12M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+        </button>
+      </div>
+
+      <div class="ft__bottom mono">
+        <span>© 2086 NEXFORM Biotech // Obsidian Bay // All bodies reserved</span>
+        <span>Concept project — fictional brand, portfolio work</span>
+        <span data-ft-clock>LOCAL 00:00:00</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

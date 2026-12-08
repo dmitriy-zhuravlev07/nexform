@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXFORM — Your Next Form</title>
+    <meta name="description" content="NEXFORM — street-grade cyberware, clinic-grade precision. Drop 01 inbound." />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <!-- social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEXFORM" />
+    <meta property="og:title" content="NEXFORM — Your Next Form" />
+    <meta property="og:description" content="NEXFORM — street-grade cyberware, clinic-grade precision. Drop 01 inbound." />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/assets/og/og-home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The NEXFORM Helix Arm Mk.III reaching out of the dark next to the headline “Your next form”" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NEXFORM — Your Next Form" />
+    <meta name="twitter:description" content="NEXFORM — street-grade cyberware, clinic-grade precision. Drop 01 inbound." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/assets/og/og-home.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <!-- page transition: paint covered when we arrive through one (see src/js/transit.js) -->
+    <script>try{sessionStorage.getItem('nxf-transit')&&document.documentElement.classList.add('is-transit')}catch(e){}</script>
+    <style>html.is-transit::after{content:"";position:fixed;inset:0;z-index:99;background:#08090a}</style>
+    <!-- hide the raw markup until the stylesheet is in (dev injects CSS from JS); main.js adds .is-ready -->
+    <style>html{background:#08090a}html:not(.is-ready) body{visibility:hidden}</style>
+    <script>setTimeout(function(){document.documentElement.classList.add('is-ready')},4000)</script>
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="is-loading" data-page="home">
+    <!-- ───────── SVG defs ───────── -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="nx-logo" viewBox="218 212 818 836">
+          <g fill="currentColor">
+            <g id="nx-half">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <use href="#nx-half" transform="translate(1254 0) scale(-1 1)" />
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 18 18">
+          <path d="M2 9h12M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        </symbol>
+        <filter id="fx-rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx="-6" dy="0" result="r2" />
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+          <feOffset in="gb" dx="5" dy="0" result="gb2" />
+          <feBlend in="r2" in2="gb2" mode="screen" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- ───────── Boot / preloader ───────── -->
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="boot__slices"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="boot__top">
+        <span class="mono" style="color: var(--muted)">NXF-OS v7.7.2 // COLD BOOT</span>
+        <span class="mono" style="color: var(--muted)">SECTOR 09 // OBSIDIAN BAY</span>
+      </div>
+      <!-- mouse only: the overlay is aria-hidden, keyboard skips with Enter / Esc (boot.js) -->
+      <button class="boot__skip mono" type="button" tabindex="-1" data-skip>[ SKIP ] ↵</button>
+      <div class="boot__center">
+        <div class="boot__logo">
+          <div class="boot__ring">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.7" pathLength="1" /></svg>
+          </div>
+          <svg viewBox="218 212 818 836">
+            <g fill="currentColor">
+              <g class="piece"><path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" /></g>
+              <g class="piece"><path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" /></g>
+              <g class="piece"><path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" /></g>
+              <g class="piece"><path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" /></g>
+              <g class="piece"><g transform="translate(1254 0) scale(-1 1)"><path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" /></g></g>
+              <g class="piece"><g transform="translate(1254 0) scale(-1 1)"><path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" /></g></g>
+              <g class="piece"><g transform="translate(1254 0) scale(-1 1)"><path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" /></g></g>
+              <g class="piece"><g transform="translate(1254 0) scale(-1 1)"><path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" /></g></g>
+              <circle class="head" cx="627" cy="427.5" r="56" />
+            </g>
+          </svg>
+        </div>
+        <div class="boot__status" data-boot-status></div>
+      </div>
+      <div class="boot__log" data-boot-log></div>
+      <div class="boot__pct"><span data-boot-pct>000</span><small>%</small></div>
+    </div>
+
+    <!-- ───────── Global FX ───────── -->
+    <div class="fx-screen" aria-hidden="true">
+      <div class="fx-noise"></div>
+      <div class="fx-scan"></div>
+      <div class="fx-roll"></div>
+      <div class="fx-vignette"></div>
+    </div>
+    <div class="fx-drop" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor__dot"><span class="cursor__meta" data-cursor-meta>0000:0000</span></div>
+    </div>
+
+    <!-- ───────── Header ───────── -->
+    <header class="header" data-header>
+      <a class="brand" href="/" aria-label="NEXFORM home">
+        <svg class="brand__mark"><use href="#nx-logo" /></svg>
+        <span class="brand__word">NEXFORM<sup>®</sup></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="key" type="button" data-nav-step="-1" aria-label="Previous page" title="Previous page (Q)">Q</button>
+        <a class="nav__link is-active" href="/" aria-current="page">Home</a>
+        <a class="nav__link" href="/vault/">Vault</a>
+        <a class="nav__link" href="/map/">Map</a>
+        <a class="nav__link" href="/lab/">Lab</a>
+        <button class="key" type="button" data-nav-step="1" aria-label="Next page" title="Next page (E)">E</button>
+      </nav>
+      <div class="header__right">
+        <span class="status">Link online</span>
+        <a class="btn btn--primary btn--sm chamfer" href="#reserve">
+          <span class="btn__label">Reserve</span>
+        </a>
+      </div>
+      <span class="header__line"></span>
+    </header>
+
+    <main>
+      <!-- ───────── HERO ───────── -->
+      <section class="hero" data-hero>
+        <div class="hero__grid"></div>
+
+        <div class="hero__word" aria-hidden="true">
+          <span class="hero__word-outline" data-hero-word>NEXFORM</span>
+        </div>
+
+        <div class="hero__ring" aria-hidden="true" data-parallax="1">
+          <div class="hero__ring-glow"></div>
+          <svg viewBox="0 0 100 100">
+            <circle class="r-base" cx="50" cy="50" r="49.5" />
+            <circle class="r-dash" cx="50" cy="50" r="45" />
+            <g class="r-ticks" data-ring-ticks></g>
+            <circle class="r-arc" data-ring-arc cx="50" cy="50" r="49.5" pathLength="100" stroke-dasharray="18 82" />
+            <circle class="r-arc r-arc--danger" data-ring-arc2 cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="3 97" />
+          </svg>
+        </div>
+
+        <figure class="hero__visual" data-parallax="1" data-asset>
+          <div class="hero__visual-glow" aria-hidden="true"></div>
+          <img src="/assets/img/hero-arm-cut.webp" width="1707" height="1367" alt="HELIX ARM Mk.III — a cybernetic arm with an open hand" fetchpriority="high" />
+          <div class="asset-missing" aria-hidden="true">
+            <svg viewBox="218 212 818 836"><use href="#nx-logo" /></svg>
+            <span class="mono"><b>●</b> awaiting asset // hero-arm</span>
+          </div>
+          <div class="callout callout--left callout--shoulder" style="left: 79%; top: 28%; --len: 64px" aria-hidden="true">
+            <span class="callout__dot"></span><span class="callout__line"></span>
+            <span class="callout__label"><b>Helix arm Mk.III</b><span class="mono">42 actuators // titanium-graphite</span></span>
+          </div>
+          <div class="callout callout--down callout--wrist" style="left: 44%; top: 70%; --len: 64px" aria-hidden="true">
+            <span class="callout__dot"></span><span class="callout__line"></span>
+            <span class="callout__label"><b>Grip force 2.4 kN</b><span class="mono">servo lag 0.3 ms</span></span>
+          </div>
+        </figure>
+
+        <div class="hero__marks" aria-hidden="true">
+          <span class="cross"></span><span class="cross"></span>
+        </div>
+        <div class="hero__side" aria-hidden="true">
+          <span class="mono"><b>NXF-OS</b> v7.7.2</span>
+          <span class="mono">SECTOR 09 // OBSIDIAN BAY</span>
+          <span class="mono" data-clock>00:00:00</span>
+        </div>
+
+        <aside class="telemetry chamfer" aria-label="Live telemetry">
+          <div class="telemetry__head">
+            <span class="hud-label">Subject_link</span>
+            <span class="mono telemetry__bpm" data-tele="bpm">72<small>bpm</small></span>
+            <span class="status">Live</span>
+          </div>
+          <div class="telemetry__grid">
+            <div class="telemetry__cell">
+              <span class="mono">Sync</span>
+              <span class="telemetry__val" data-tele="sync">98.2<small>%</small></span>
+            </div>
+            <div class="telemetry__cell">
+              <span class="mono">Latency</span>
+              <span class="telemetry__val" data-tele="lat">0.8<small>ms</small></span>
+            </div>
+            <div class="telemetry__cell">
+              <span class="mono">Rejection</span>
+              <span class="telemetry__val ok">LOW</span>
+            </div>
+          </div>
+          <canvas data-spark width="528" height="44"></canvas>
+        </aside>
+
+        <div class="hero__content">
+          <p class="hud-label">Drop_01 // Helix arm Mk.III</p>
+          <h1 class="hero__title">
+            <span class="line"><span class="tex">Your next</span></span>
+            <span class="line"><span class="tex"><span class="glitch" data-text="form" data-glitch>form</span><i class="caret"></i></span></span>
+          </h1>
+          <p class="hero__lead">
+            Street-grade chrome, clinic-grade precision. <strong>Six implants</strong> built in the back alleys of
+            Obsidian Bay&nbsp;— and tested on people who had nothing left to lose.
+          </p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary chamfer" href="#reserve">
+              <span class="btn__label">Reserve your chrome</span>
+            </a>
+            <a class="btn btn--ghost chamfer" href="/vault/">
+              <span class="btn__stripes"></span>
+              <span class="btn__label">Enter the vault</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="countdown chamfer" role="timer" aria-label="Countdown to Drop 01">
+          <div class="countdown__head">
+            <span class="hud-label">Drop_01 inbound</span>
+            <span class="mono">06.06.2086</span>
+          </div>
+          <div class="countdown__digits" data-countdown>
+            <div class="countdown__unit"><span data-cd="d">00</span><span class="mono">days</span></div>
+            <span class="countdown__sep">:</span>
+            <div class="countdown__unit"><span data-cd="h">00</span><span class="mono">hrs</span></div>
+            <span class="countdown__sep">:</span>
+            <div class="countdown__unit"><span data-cd="m">00</span><span class="mono">min</span></div>
+            <span class="countdown__sep">:</span>
+            <div class="countdown__unit"><span data-cd="s">00</span><span class="mono">sec</span></div>
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span class="mono">Scroll // initiate scan</span>
+          <i></i>
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track" data-ticker>
+            <span class="ticker__item">Chrome for the street <i class="ticker__x"></i></span>
+            <span class="ticker__item">Drop_01 inbound <span class="mono">06.06.86</span> <i class="ticker__x"></i></span>
+            <span class="ticker__item">No refunds on souls <i class="ticker__x"></i></span>
+            <span class="ticker__item">Six implants // one body <i class="ticker__barcode"></i></span>
+            <span class="ticker__item">Licensed rippers only <i class="ticker__x"></i></span>
+            <span class="ticker__item">Upgrade or flatline <i class="ticker__x"></i></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── CYBERWARE MAP ───────── -->
+      <section class="cw" id="cyberware" data-cw aria-labelledby="cw-title">
+        <div class="cw__pin">
+          <header class="cw__head">
+            <div class="cw__hud cw__hud--l" aria-hidden="true">
+              <span class="cw__hud-val"><span class="mono">Scan</span><b data-cw-pct>000<small>%</small></b></span>
+              <i class="cw__hud-line"></i>
+            </div>
+            <div class="cw__center">
+              <p class="hud-label" data-scramble>02 // Cyberware_map</p>
+              <h2 class="cw__title" id="cw-title"><span class="tex">Six systems.</span> <span class="tex tex--accent">One body.</span></h2>
+              <p class="cw__lead">
+                Every NEXFORM implant runs on <strong>one shared neural bus</strong> — no ripper hacks, no driver
+                conflicts. Scroll to scan the subject and see where the chrome goes.
+              </p>
+            </div>
+            <div class="cw__hud cw__hud--r">
+              <i class="cw__hud-line"></i>
+              <span class="cw__hud-val"><span class="mono">Systems found</span><b data-cw-found>0<small>/6</small></b></span>
+            </div>
+          </header>
+
+          <div class="cw__stage" data-cw-stage>
+            <div class="cw__deco" aria-hidden="true">
+              <span class="cw__grid"></span>
+              <span class="cw__rings"></span>
+              <span class="cw__ruler cw__ruler--l"></span>
+              <span class="cw__ruler cw__ruler--r"></span>
+              <span class="cw__tag mono cw__tag--tl">Front view // subject 0x2F</span>
+              <span class="cw__tag mono cw__tag--tr">Bus // NXF-NB 4.0</span>
+              <span class="cw__tag mono cw__tag--bl">Scale 1:12 // axis Y</span>
+            </div>
+            <svg class="cw__wires" data-cw-wires aria-hidden="true"></svg>
+            <div class="cw__col cw__col--left" data-cw-col="left"></div>
+            <div class="cw__body" data-cw-body>
+              <div class="cw__cone" aria-hidden="true"></div>
+              <div class="cw__platform" aria-hidden="true">
+                <svg viewBox="-100 -100 200 200">
+                  <defs>
+                    <radialGradient id="cw-pad-glow">
+                      <stop offset="0" stop-color="#e6ff2e" stop-opacity="0.35" />
+                      <stop offset="0.55" stop-color="#e6ff2e" stop-opacity="0.08" />
+                      <stop offset="1" stop-color="#e6ff2e" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle r="60" fill="url(#cw-pad-glow)" class="cw__pad-glow" />
+                  <g class="cw__pad-rot"><circle r="90" class="cw__pad-ticks" pathLength="360" /></g>
+                </svg>
+              </div>
+              <img class="cw__skin" src="/assets/img/body-skin.webp" width="1086" height="1448" alt="" loading="lazy" />
+              <img class="cw__holo" src="/assets/img/body-holo.webp" width="1086" height="1448" alt="Hologram of a human body with six NEXFORM implants" loading="lazy" />
+              <div class="cw__beam" aria-hidden="true"><span class="mono" data-cw-beam>Scan // 000%</span></div>
+              <div data-cw-spots aria-hidden="true"></div>
+            </div>
+            <div class="cw__col cw__col--right" data-cw-col="right"></div>
+            <p class="cw__foot mono">Subject: unregistered // compatibility <b data-cw-compat>pending</b></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── LINE-UP ───────── -->
+      <section class="lu" id="lineup" data-lu aria-labelledby="lu-title">
+        <div class="lu__pin">
+          <header class="lu__head">
+            <div>
+              <p class="hud-label" data-scramble>03 // Drop_01 line-up</p>
+              <h2 class="lu__title" id="lu-title"><span class="tex">The drop.</span></h2>
+            </div>
+            <p class="lu__lead">
+              Six pieces of chrome, built in Obsidian Bay. Limited first batch —
+              <strong>2&#8239;086 units per model</strong>, every one serialised and signed off by a ripper.
+            </p>
+            <div class="lu__progress" aria-hidden="true">
+              <span class="mono" data-lu-idx>01</span>
+              <span class="lu__bar"><i data-lu-bar></i></span>
+              <span class="mono">06</span>
+            </div>
+          </header>
+
+          <div class="lu__viewport" data-lu-viewport>
+            <div class="lu__track" data-lu-track>
+              <!-- cards are built from src/js/data.js -->
+              <article class="lu__end chamfer" data-lu-end>
+                <p class="hud-label">End of line</p>
+                <h3 class="lu__end-title">Can't choose?</h3>
+                <p class="lu__end-text">
+                  A ripper scan maps your body in 40 minutes and tells you which chrome it will actually accept.
+                </p>
+                <div class="lu__end-ctas">
+                  <a class="btn btn--primary chamfer" href="#reserve">
+                    <span class="btn__label">Book a ripper scan</span>
+                  </a>
+                  <a class="btn btn--ghost chamfer" href="/vault/">
+                    <span class="btn__stripes"></span>
+                    <span class="btn__label">Enter the vault</span>
+                  </a>
+                </div>
+                <span class="lu__end-code mono">NXF // DROP_01 // 12 516 units total</span>
+              </article>
+            </div>
+          </div>
+
+          <p class="lu__hint mono" aria-hidden="true"><span>Scroll</span><i></i><span>browse the drop</span></p>
+        </div>
+      </section>
+
+      <!-- ───────── INSTALL PROTOCOL ───────── -->
+      <section class="pr" id="protocol" data-pr aria-labelledby="pr-title">
+        <header class="pr__head sec-head">
+          <div>
+            <p class="hud-label" data-scramble>04 // Install_protocol</p>
+            <h2 class="pr__title" id="pr-title"><span class="tex">Three steps.</span><br /><span class="tex tex--accent">Zero downtime.</span></h2>
+          </div>
+          <p class="pr__lead sec-head__brief" data-brief="Brief // 04">
+            No back-alley clinics, no week in a recovery tank. A licensed NEXFORM ripper takes you from first scan to
+            full sync in <strong>under four days</strong>.
+          </p>
+        </header>
+
+        <div class="pr__grid">
+          <!-- braindance-editor style screen -->
+          <div class="pr__media" data-pr-media>
+            <div class="pr__screen chamfer">
+              <div class="pr__shots" data-pr-shots>
+                <img class="pr__shot is-active" src="/assets/img/lab-01.webp" width="1664" height="936" alt="NEXFORM clinic: surgical chair under a ring light" loading="lazy" />
+                <img class="pr__shot" src="/assets/img/lab-02.webp" width="1664" height="936" alt="Robotic arm installing an implant into a forearm" loading="lazy" />
+                <img class="pr__shot" src="/assets/img/lab-03.webp" width="1664" height="936" alt="Patient resting in a recovery chair while a neural map syncs to her new arm" loading="lazy" />
+              </div>
+              <div class="pr__hud" aria-hidden="true">
+                <div class="pr__hud-top">
+                  <span class="mono">BD_EDITOR // CAM_NXF_04</span>
+                  <span class="mono pr__rec">REC</span>
+                </div>
+                <div class="pr__timeline">
+                  <span class="pr__tl-marks"></span>
+                  <span class="pr__tl-seg is-on" style="--a: 0; --b: 0.333"></span>
+                  <span class="pr__tl-seg" style="--a: 0.333; --b: 0.666"></span>
+                  <span class="pr__tl-seg" style="--a: 0.666; --b: 1"></span>
+                  <i class="pr__playhead" data-pr-head></i>
+                </div>
+                <span class="pr__aim"></span>
+                <div class="pr__hud-bottom">
+                  <span class="mono">Layer // <b data-pr-layer>Visual</b></span>
+                  <span class="mono" data-pr-tc>00:00:00:00</span>
+                </div>
+              </div>
+              <span class="pr__flash" data-pr-flash aria-hidden="true"></span>
+            </div>
+            <div class="pr__legend mono" aria-hidden="true">
+              <span><i style="--k: var(--accent)"></i>Visual</span>
+              <span><i style="--k: var(--danger)"></i>Surgical</span>
+              <span><i style="--k: var(--ok)"></i>Neural</span>
+            </div>
+          </div>
+
+          <ol class="pr__steps" data-pr-steps>
+            <li class="pr__step is-active" data-layer="Visual">
+              <h3 class="pr__step-head"><span class="pr__step-num" aria-hidden="true">01</span><span class="pr__step-title">Scan</span></h3>
+              <dl class="pr__spec">
+                <div><dt>Duration</dt><dd>40 min</dd></div>
+                <div><dt>Where</dt><dd>Any licensed ripper</dd></div>
+                <div><dt>Layer</dt><dd>Visual</dd></div>
+              </dl>
+              <img class="pr__step-img" src="/assets/img/lab-01.webp" width="1664" height="936" alt="" loading="lazy" />
+              <p class="pr__step-text">
+                We map your nerve bus, bone density and immune response, then match the chrome to your body — not the other way round.
+              </p>
+              <ul class="pr__checks">
+                <li class="pr__check" style="--i: 0">
+                  <span class="pr__check-top mono"><span>01.A</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Full-body neural map</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+                <li class="pr__check" style="--i: 1">
+                  <span class="pr__check-top mono"><span>01.B</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Rejection forecast</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+                <li class="pr__check" style="--i: 2">
+                  <span class="pr__check-top mono"><span>01.C</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Custom fit ±0.02 mm</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+              </ul>
+            </li>
+            <li class="pr__step" data-layer="Surgical">
+              <h3 class="pr__step-head"><span class="pr__step-num" aria-hidden="true">02</span><span class="pr__step-title">Fuse</span></h3>
+              <dl class="pr__spec">
+                <div><dt>Duration</dt><dd>90 min</dd></div>
+                <div><dt>Where</dt><dd>Robotic surgery bay</dd></div>
+                <div><dt>Layer</dt><dd>Surgical</dd></div>
+              </dl>
+              <img class="pr__step-img" src="/assets/img/lab-02.webp" width="1664" height="936" alt="" loading="lazy" />
+              <p class="pr__step-text">
+                Surgical rigs install the implant in one pass. Bio-seal closes the port, and the chrome boots on first contact.
+              </p>
+              <ul class="pr__checks">
+                <li class="pr__check" style="--i: 0">
+                  <span class="pr__check-top mono"><span>02.A</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Single-pass install</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+                <li class="pr__check" style="--i: 1">
+                  <span class="pr__check-top mono"><span>02.B</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Bio-seal, no stitches</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+                <li class="pr__check" style="--i: 2">
+                  <span class="pr__check-top mono"><span>02.C</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Walk out same day</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+              </ul>
+            </li>
+            <li class="pr__step" data-layer="Neural">
+              <h3 class="pr__step-head"><span class="pr__step-num" aria-hidden="true">03</span><span class="pr__step-title">Sync</span></h3>
+              <dl class="pr__spec">
+                <div><dt>Duration</dt><dd>72 h</dd></div>
+                <div><dt>Where</dt><dd>Remote // at home</dd></div>
+                <div><dt>Layer</dt><dd>Neural</dd></div>
+              </dl>
+              <img class="pr__step-img" src="/assets/img/lab-03.webp" width="1664" height="936" alt="" loading="lazy" />
+              <p class="pr__step-text">
+                Your brain learns its new hardware. Latency drops, grip settles, the world gets sharper. Then it's just you — upgraded.
+              </p>
+              <ul class="pr__checks">
+                <li class="pr__check" style="--i: 0">
+                  <span class="pr__check-top mono"><span>03.A</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Adaptive firmware</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+                <li class="pr__check" style="--i: 1">
+                  <span class="pr__check-top mono"><span>03.B</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Ripper support 24/7</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+                <li class="pr__check" style="--i: 2">
+                  <span class="pr__check-top mono"><span>03.C</span><span class="pr__check-state"><span>Queued</span><span>Done</span></span></span>
+                  <span class="pr__check-label">Lifetime patches</span>
+                  <i class="pr__check-bar" aria-hidden="true"></i>
+                </li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ───────── STREET LOGS ───────── -->
+      <section class="lg" id="logs" data-lg aria-labelledby="lg-title">
+        <header class="lg__head sec-head">
+          <div>
+            <p class="hud-label" data-scramble>05 // Street_logs</p>
+            <h2 class="lg__title" id="lg-title"><span class="tex">Intercepted.</span></h2>
+          </div>
+          <p class="lg__lead sec-head__brief" data-brief="Brief // 05">
+            Four beta testers, four months on the street. We tapped their feeds — <strong>with permission, mostly</strong>.
+          </p>
+        </header>
+
+        <div class="lg__grid">
+          <div class="lg__viewer chamfer" data-lg-viewer>
+            <div class="lg__frames" data-lg-frames></div>
+            <canvas class="lg__pixels" data-lg-pixels aria-hidden="true"></canvas>
+            <div class="lg__hud" aria-hidden="true">
+              <div class="lg__hud-row">
+                <span class="mono"><b data-lg-id>BD-0412</b> // Playback</span>
+                <span class="mono lg__live">Live feed</span>
+              </div>
+              <span class="lg__corners"></span>
+              <div class="lg__hud-row">
+                <span class="mono" data-lg-channel>CH-07 // 88.4 MHz</span>
+                <span class="mono">Sync <b data-lg-sync>98.2</b>%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg__panel" data-lg-panel>
+            <div class="lg__meta mono">
+              <span>Origin // <b data-lg-district>Neon Docks</b></span>
+              <span>Chrome // <b data-lg-implant>OCULUS-7</b></span>
+            </div>
+            <blockquote class="lg__quote">
+              <p data-lg-quote></p>
+            </blockquote>
+            <div class="lg__sig">
+              <p class="lg__who"><b data-lg-handle>KESTREL</b><span data-lg-role>Night courier</span></p>
+              <canvas class="lg__wave" data-lg-wave aria-hidden="true"></canvas>
+            </div>
+            <dl class="lg__stats">
+              <div><dt class="mono">Beta day</dt><dd data-lg-day>041</dd></div>
+              <div><dt class="mono">Neural sync</dt><dd><span data-lg-sync-stat>98.2</span><small>%</small></dd></div>
+              <div><dt class="mono">Would re-chrome</dt><dd class="lg__verdict" data-lg-verdict>Hell yes</dd></div>
+            </dl>
+            <div class="lg__list" role="tablist" aria-label="Intercepted logs" data-lg-list></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── FINE PRINT ───────── -->
+      <section class="fp" id="fine-print" aria-labelledby="fp-title">
+        <div class="fp__tapes" aria-hidden="true">
+          <div class="fp__tape fp__tape--a"><div class="fp__tape-track"></div></div>
+          <div class="fp__tape fp__tape--b"><div class="fp__tape-track"></div></div>
+        </div>
+
+        <div class="fp__inner">
+          <header class="fp__head sec-head">
+            <div>
+              <p class="hud-label" data-scramble>06 // Fine_print</p>
+              <h2 class="fp__title" id="fp-title"><span class="tex">Side effects</span><br /><span class="tex tex--danger">may include.</span></h2>
+            </div>
+            <p class="fp__lead sec-head__brief" data-brief="Brief // 06">
+              We're legally required to tell you this. We're morally inclined to make it <strong>a little funny</strong>.
+              Read it anyway.
+            </p>
+          </header>
+
+          <div class="fp__grid">
+            <article class="warn" data-lvl="high">
+              <div class="warn__top"><span class="warn__sign" aria-hidden="true"></span><span class="mono">W-01</span><span class="mono warn__lvl">Risk // high</span></div>
+              <h3 class="warn__title">Humanity cost</h3>
+              <p class="warn__text">Chrome takes up room. Some of that room used to be you. Rippers advise no more than four major implants per body.</p>
+            </article>
+            <article class="warn" data-lvl="mid">
+              <div class="warn__top"><span class="warn__sign" aria-hidden="true"></span><span class="mono">W-02</span><span class="mono warn__lvl">Risk // moderate</span></div>
+              <h3 class="warn__title">Do not jailbreak</h3>
+              <p class="warn__text">Jailbroken HELIX units have been known to win arguments by force. The arm remembers who started it.</p>
+            </article>
+            <article class="warn" data-lvl="low">
+              <div class="warn__top"><span class="warn__sign" aria-hidden="true"></span><span class="mono">W-03</span><span class="mono warn__lvl">Risk // low</span></div>
+              <h3 class="warn__title">Mind the maglev</h3>
+              <p class="warn__text">Keep STRIDE-X away from maglev rails. Otherwise you are going wherever the train is going.</p>
+            </article>
+            <article class="warn" data-lvl="mid">
+              <div class="warn__top"><span class="warn__sign" aria-hidden="true"></span><span class="mono">W-04</span><span class="mono warn__lvl">Risk // moderate</span></div>
+              <h3 class="warn__title">Heart ≠ feelings</h3>
+              <p class="warn__text">PULSE CORE regulates heart rate. It does not regulate heartbreak. Our engineers are working on it.</p>
+            </article>
+            <article class="warn" data-lvl="high">
+              <div class="warn__top"><span class="warn__sign" aria-hidden="true"></span><span class="mono">W-05</span><span class="mono warn__lvl">Risk // high</span></div>
+              <h3 class="warn__title">Licensed, not sold</h3>
+              <p class="warn__text">Missed payments trigger Gentle Repossession™. It is gentle. It is also repossession.</p>
+            </article>
+            <article class="warn" data-lvl="low">
+              <div class="warn__top"><span class="warn__sign" aria-hidden="true"></span><span class="mono">W-06</span><span class="mono warn__lvl">Risk // low</span></div>
+              <h3 class="warn__title">Warranty void if</h3>
+              <p class="warn__text">used in gang warfare, corporate warfare, or regular warfare. Bar fights are reviewed case by case.</p>
+            </article>
+          </div>
+
+          <p class="fp__clause mono">
+            § 77.3 — NEXFORM Biotech is not liable for
+            <span class="redact" tabindex="0">loss of self</span> arising from
+            <span class="redact" tabindex="0">prolonged use</span>, including but not limited to
+            <span class="redact" tabindex="0">talking to your toaster</span>. Hover to declassify.
+          </p>
+          <div class="fp__doc mono" aria-hidden="true">
+            <span>DOC // NXF-LGL-77.3 — REV.2086 — PAGE 01/01</span>
+            <i class="fp__barcode"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── RESERVE ───────── -->
+      <section class="rs" id="reserve" data-rs aria-labelledby="rs-title">
+        <div class="rs__floor" aria-hidden="true"></div>
+        <div class="rs__left">
+          <p class="hud-label" data-scramble>07 // Reserve_slot</p>
+          <h2 class="rs__title" id="rs-title">
+            <span class="tex">Your</span><br /><span class="tex tex--accent">next form</span><br /><span class="tex">is waiting.</span>
+          </h2>
+
+          <div class="countdown chamfer rs__cd" role="timer" aria-label="Countdown to Drop 01">
+            <div class="countdown__head">
+              <span class="hud-label">Drop_01 inbound</span>
+              <span class="mono">06.06.2086</span>
+            </div>
+            <div class="countdown__digits" data-countdown>
+              <div class="countdown__unit"><span data-cd="d">00</span><span class="mono">days</span></div>
+              <span class="countdown__sep">:</span>
+              <div class="countdown__unit"><span data-cd="h">00</span><span class="mono">hrs</span></div>
+              <span class="countdown__sep">:</span>
+              <div class="countdown__unit"><span data-cd="m">00</span><span class="mono">min</span></div>
+              <span class="countdown__sep">:</span>
+              <div class="countdown__unit"><span data-cd="s">00</span><span class="mono">sec</span></div>
+            </div>
+          </div>
+
+          <dl class="rs__stats">
+            <div><dt class="mono">Units per model</dt><dd>2&#8239;086</dd></div>
+            <div><dt class="mono">Slots reserved</dt><dd data-rs-count>9&#8239;412</dd></div>
+            <div><dt class="mono">Licensed rippers</dt><dd>148</dd></div>
+          </dl>
+        </div>
+
+        <div class="rs__visual" aria-hidden="true">
+          <span class="rs__halo"></span>
+          <svg class="rs__ring" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="49.5" class="rs__ring-outer" />
+            <circle cx="50" cy="50" r="47.5" class="rs__ring-arc" pathLength="100" />
+            <circle cx="50" cy="50" r="45" class="rs__ring-dash" pathLength="100" />
+          </svg>
+          <img src="/assets/img/reserve-hand.webp" width="630" height="1397" alt="" loading="lazy" />
+          <span class="rs__chip-glow"></span>
+          <span class="rs__tag mono">Access chip // your slot</span>
+        </div>
+
+        <div class="rs__right">
+          <form class="rs__form chamfer" data-rs-form novalidate>
+            <div class="rs__form-head">
+              <span class="mono">Uplink form // NXF-WL-01</span>
+              <span class="status">Secure channel</span>
+            </div>
+
+            <label class="field" data-field="handle">
+              <span class="field__label mono">Street handle</span>
+              <input class="field__input" name="handle" type="text" autocomplete="nickname" placeholder="e.g. Kestrel" maxlength="32" />
+              <span class="field__err mono" data-err aria-live="polite"></span>
+            </label>
+
+            <label class="field" data-field="email">
+              <span class="field__label mono">Net address</span>
+              <input class="field__input" name="email" type="email" autocomplete="email" placeholder="you@domain.net" />
+              <span class="field__err mono" data-err aria-live="polite"></span>
+            </label>
+
+            <fieldset class="field field--chips" data-field="chrome">
+              <legend class="field__label mono">Chrome of interest <span>// pick any</span></legend>
+              <div class="chips" data-rs-chips></div>
+            </fieldset>
+
+            <label class="check" data-field="consent">
+              <input type="checkbox" name="consent" />
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__text">I understand my body becomes a platform. <a href="#fine-print">§ 77.3</a> applies.</span>
+              <span class="field__err mono" data-err aria-live="polite"></span>
+            </label>
+
+            <button class="btn btn--primary chamfer rs__submit" type="submit">
+              <span class="btn__label">Transmit request</span>
+            </button>
+            <div class="rs__progress" aria-hidden="true"><i data-rs-progress></i></div>
+            <p class="rs__note mono">No spam. One signal when your slot opens.</p>
+
+            <div class="rs__done" data-rs-done hidden>
+              <p class="hud-label">Uplink confirmed</p>
+              <h3 class="rs__done-title">Slot <span>reserved.</span></h3>
+              <p class="rs__done-text">See you on drop day, <b data-rs-handle>choom</b>. Your ripper will ping you 48 h before the doors open.</p>
+              <dl class="rs__ticket mono">
+                <div><dt>Queue</dt><dd data-rs-queue>#00000</dd></div>
+                <div><dt>Ticket</dt><dd data-rs-ticket>NXF-0000</dd></div>
+                <div><dt>Status</dt><dd class="ok">Confirmed</dd></div>
+              </dl>
+              <button class="btn btn--ghost btn--sm chamfer" type="button" data-rs-reset>
+                <span class="btn__stripes"></span>
+                <span class="btn__label">Reserve another</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ───────── FOOTER ───────── -->
+    <footer class="ft" data-ft>
+      <div class="ft__top">
+        <div class="ft__brand">
+          <a class="brand" href="/" aria-label="NEXFORM home">
+            <svg class="brand__mark" aria-hidden="true"><use href="#nx-logo" /></svg>
+            <span class="brand__word">NEXFORM</span>
+          </a>
+          <p class="ft__tag">Street-grade chrome.<br />Clinic-grade precision.</p>
+          <span class="status">All systems nominal</span>
+        </div>
+
+        <nav class="ft__col" aria-label="Site">
+          <p class="ft__col-title mono">Navigate</p>
+          <a href="/">Home</a>
+          <a href="/vault/">Vault</a>
+          <a href="/map/">Map</a>
+          <a href="/lab/">Lab</a>
+        </nav>
+        <nav class="ft__col" aria-label="Support">
+          <p class="ft__col-title mono">Support</p>
+          <a href="/map/">Find a ripper</a>
+          <a href="/support/#warranty">Warranty &amp; recalls</a>
+          <a href="/support/#firmware">Firmware patches</a>
+          <a href="/support/#repossession">Repossession FAQ</a>
+        </nav>
+        <nav class="ft__col" aria-label="Signal">
+          <p class="ft__col-title mono">Signal</p>
+          <a href="/line/">Encrypted line</a>
+          <a href="/logs/">Street logs</a>
+          <a href="/lab/#archive">The archive</a>
+        </nav>
+
+        <button class="ft__up" type="button" data-ft-up aria-label="Back to top">
+          <span class="mono">Back to top</span>
+          <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+        </button>
+      </div>
+
+      <div class="ft__bottom mono">
+        <span>© 2086 NEXFORM Biotech // Obsidian Bay // All bodies reserved</span>
+        <span>Concept project — fictional brand, portfolio work</span>
+        <span data-ft-clock>LOCAL 00:00:00</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

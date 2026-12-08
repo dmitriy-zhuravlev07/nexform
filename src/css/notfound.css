@@ -1,0 +1,218 @@
+/* ═════════════ 404 // SIGNAL LOST ═════════════ */
+body[data-page="notfound"] {
+  min-height: 100svh;
+}
+.nf__stage {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 24px) var(--pad) 84px;
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+}
+
+/* giant dead-channel digits behind the copy */
+.nf__code {
+  position: absolute;
+  right: calc(var(--pad) * -0.5);
+  top: 50%;
+  translate: 0 -46%;
+  pointer-events: none;
+  user-select: none;
+}
+.nf__digits {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(220px, 38vw, 720px);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  /* the tight line box is shorter than the glyphs, and background-clip:text only paints inside the box:
+     pad it out so the scanlines reach the very top and bottom, then cancel the pad so nothing moves */
+  padding: 0.14em 0 0.06em;
+  margin: -0.14em 0 -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.16);
+  background:
+    /* even scanlines over the whole glyph, top to bottom */
+    repeating-linear-gradient(180deg, rgb(var(--accent-rgb) / 0.13) 0 1px, transparent 1px 4px),
+    rgb(255 255 255 / 0.015);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* the glitch layers stay outlines too: thin coloured strokes, no fill */
+.nf__digits::before,
+.nf__digits::after {
+  padding: inherit; /* same pad as the digits, so the glitch copies line up */
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+}
+.nf__digits.is-glitching::before,
+.nf__digits.is-glitching::after {
+  opacity: 0.75;
+}
+.nf__digits::before {
+  color: var(--danger);
+}
+.nf__digits::after {
+  color: var(--ok);
+}
+/* a horizontal tear that rolls through the digits */
+.nf__tear {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 24px rgb(var(--accent-rgb) / 0.7);
+  opacity: 0;
+}
+
+.nf__body {
+  position: relative;
+  z-index: 1;
+}
+.nf__title {
+  margin-top: 16px;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(60px, 6.6vw, 128px);
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+.nf__title .tex--accent {
+  --tex-color: var(--accent);
+}
+.nf__lead {
+  margin-top: 22px;
+  max-width: 520px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.nf__lead b {
+  color: var(--text);
+  font-weight: 600;
+}
+.nf__log {
+  margin-top: 20px;
+  min-height: calc(4 * 1.9em);
+  display: grid;
+  gap: 2px;
+  color: var(--muted);
+  line-height: 1.9;
+  text-transform: none;
+}
+.nf__log b {
+  font-weight: 500;
+  color: var(--danger);
+}
+.nf__log b.ok {
+  color: var(--ok);
+}
+.nf__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.nf__routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.nf__routes-head {
+  grid-column: 1 / -1;
+  padding: 14px 0 6px;
+  color: var(--dim);
+}
+.nf__routes a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: color 0.25s, padding 0.25s var(--ease-out);
+}
+.nf__routes a:nth-of-type(odd) {
+  margin-right: 24px;
+}
+.nf__routes a .mono {
+  min-width: 72px;
+  color: var(--dim);
+  transition: color 0.25s;
+}
+.nf__routes a:hover {
+  color: var(--accent);
+  padding-left: 8px;
+}
+.nf__routes a:hover .mono {
+  color: var(--accent);
+}
+
+.nf__bar {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+}
+.nf__bar span:first-child {
+  color: var(--danger);
+}
+.nf__bar b {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .nf__stage {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding-top: calc(var(--header-h) + 24px);
+    padding-bottom: 120px;
+  }
+  .nf__code {
+    position: relative;
+    right: auto;
+    top: auto;
+    translate: none;
+    margin-bottom: -0.1em;
+  }
+  .nf__digits {
+    font-size: clamp(140px, 46vw, 300px);
+  }
+  .nf__lead {
+    font-size: 18px;
+  }
+  .nf__bar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+}
+@media (max-width: 520px) {
+  .nf__routes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nf__routes a:nth-of-type(odd) {
+    margin-right: 0;
+  }
+  .nf__bar span:last-child {
+    display: none;
+  }
+}

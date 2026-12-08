@@ -1,0 +1,774 @@
+/* ═════════════ MAP // FIND A RIPPER ═════════════ */
+/* desktop: the map is the whole page — no footer, no page scroll, the wheel only zooms */
+@media (min-width: 901px) {
+  html:has(body[data-page="map"]),
+  body[data-page="map"] {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+.mp {
+  position: relative;
+  z-index: 1;
+}
+.mp__stage {
+  position: relative;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  background: #060708;
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+.mp__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.mp__stage.is-dragging .mp__canvas {
+  cursor: grabbing;
+}
+/* soft fade into the page + scanlines */
+.mp__edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--bg), transparent 16%, transparent 84%, var(--bg)),
+    linear-gradient(90deg, rgb(var(--bg-rgb) / 0.7), transparent 30%, transparent 85%, rgb(var(--bg-rgb) / 0.6)),
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+}
+
+/* ───── overlays: district names + pins ───── */
+.mp__pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mp-district {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(16px, 1.4vw, 26px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(var(--text-rgb) / 0.34);
+  text-shadow: 0 0 12px #000, 0 0 3px #000;
+}
+.mp-district--water {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: rgb(var(--ok-rgb) / 0.5);
+}
+
+.mp-pin {
+  --stem: 40px;
+  --ring: 40px;
+  --pc: var(--accent);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.mp-pin--night { --pc: var(--ok); }
+.mp-pin--popup { --pc: var(--danger); }
+.mp-pin.is-off {
+  opacity: 0 !important;
+}
+.mp-pin.is-off * {
+  pointer-events: none !important;
+}
+/* ground ring, squashed like the map plane */
+.mp-pin__ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--ring);
+  height: var(--ring);
+  border: 1px solid var(--pc);
+  border-radius: 50%;
+  translate: -50% -50%;
+  scale: 1 0.6;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.mp-pin.is-active .mp-pin__ring {
+  opacity: 1;
+  animation: mp-ring 2.4s var(--ease-out) infinite;
+  box-shadow: 0 0 18px rgb(var(--accent-rgb) / 0.35), inset 0 0 18px rgb(var(--accent-rgb) / 0.2);
+}
+@keyframes mp-ring {
+  0% { width: calc(var(--ring) * 0.4); height: calc(var(--ring) * 0.4); opacity: 1; }
+  100% { width: calc(var(--ring) * 1.4); height: calc(var(--ring) * 1.4); opacity: 0; }
+}
+.mp-pin__stem {
+  position: absolute;
+  left: -0.5px;
+  bottom: 0;
+  width: 1px;
+  height: var(--stem);
+  background: linear-gradient(transparent, var(--pc));
+  opacity: 0.8;
+}
+.mp-pin__head,
+.mp-pin__label {
+  transform: translateY(var(--drop, 0px));
+}
+.mp-pin__head {
+  position: absolute;
+  left: 0;
+  bottom: var(--stem);
+  width: 26px;
+  height: 26px;
+  translate: -50% 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pc);
+  background: rgb(var(--bg-rgb) / 0.9);
+  rotate: 45deg;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: scale 0.25s var(--ease-out), background-color 0.25s;
+}
+/* bigger invisible hit area around the small diamond */
+.mp-pin__head::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+.mp-pin__head i {
+  width: 8px;
+  height: 8px;
+  background: var(--pc);
+  box-shadow: 0 0 10px var(--pc);
+}
+/* hover: the marker lights up, the ground ring shows where it stands, the label opens */
+.mp-pin:hover .mp-pin__head,
+.mp-pin:focus-visible .mp-pin__head {
+  scale: 1.22;
+  background: rgb(var(--bg-rgb) / 0.95);
+  box-shadow: 0 0 0 4px rgb(var(--bg-rgb) / 0.6), 0 0 22px var(--pc);
+}
+.mp-pin:hover .mp-pin__ring {
+  opacity: 0.7;
+}
+.mp-pin:hover .mp-pin__stem {
+  opacity: 1;
+  width: 2px;
+  left: -1px;
+}
+.mp-pin:hover .mp-pin__label,
+.mp-pin:focus-visible .mp-pin__label {
+  color: var(--text);
+  background: rgb(var(--bg-rgb) / 0.96);
+  box-shadow: inset 0 0 0 1px var(--pc);
+}
+.mp-pin.is-active .mp-pin__head {
+  background: var(--pc);
+  scale: 1.18;
+}
+.mp-pin.is-active .mp-pin__head i {
+  background: var(--bg);
+  box-shadow: none;
+}
+.mp-pin:hover,
+.mp-pin:focus-visible {
+  z-index: 3;
+}
+.mp-pin.is-active {
+  z-index: 2;
+}
+.mp-pin__label {
+  position: absolute;
+  left: 20px;
+  bottom: calc(var(--stem) - 11px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-left: 2px solid var(--pc);
+  background: rgb(var(--bg-rgb) / 0.86);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mp-pin__label b {
+  font-weight: 500;
+  color: var(--pc);
+}
+.mp-pin__label span {
+  display: none;
+  color: var(--text);
+}
+.mp-pin:hover .mp-pin__label span,
+.mp-pin.is-active .mp-pin__label span {
+  display: inline;
+}
+.mp-pin:focus-visible {
+  outline: none;
+}
+
+/* ───── left panel ───── */
+.mp__panel {
+  --c: 18px;
+  --fill: rgb(10 12 13 / 0.92);
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  top: calc(var(--header-h) + 20px);
+  bottom: 84px;
+  width: clamp(330px, 24vw, 420px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+  backdrop-filter: blur(6px);
+}
+.mp__head {
+  padding: 20px 24px 16px;
+}
+.mp__title {
+  margin-top: 10px;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(42px, 3vw, 58px);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.mp__lead {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.mp__list-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 24px;
+  border-block: 1px solid var(--line);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.mp__list-head b {
+  font-weight: 500;
+  color: var(--ok);
+}
+.mp__list {
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+.mp__list li.is-off {
+  display: none;
+}
+.mp-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto 8px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 24px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  transition: color 0.2s, background-color 0.2s;
+}
+.mp-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--accent);
+  scale: 1 0;
+  transition: scale 0.3s var(--ease-out);
+}
+.mp-row:hover {
+  color: var(--text);
+  background: rgb(255 255 255 / 0.03);
+}
+.mp-row[aria-pressed="true"] {
+  color: var(--text);
+  background: rgb(var(--accent-rgb) / 0.06);
+}
+.mp-row[aria-pressed="true"]::before {
+  scale: 1 1;
+}
+.mp-row__code {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+.mp-row[aria-pressed="true"] .mp-row__code {
+  color: var(--accent);
+}
+.mp-row__name {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-row__type {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.mp-row__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--dim);
+}
+.mp-row__dot.is-open {
+  background: var(--ok);
+  box-shadow: 0 0 8px rgb(var(--ok-rgb) / 0.7);
+}
+
+/* contact card */
+.mp-card {
+  margin-top: auto;
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(rgb(var(--accent-rgb) / 0.04), transparent 60%);
+}
+.mp-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.mp-card__code {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mp-card__type {
+  padding: 3px 7px;
+  border: 1px solid currentColor;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mp-card__type--night { color: var(--ok); }
+.mp-card__type--popup { color: var(--danger); }
+.mp-card__name {
+  margin-top: 8px;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.mp-card__addr {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
+}
+.mp-card__info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 14px 0 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.mp-card__info > div {
+  padding: 8px 10px 9px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.mp-card__info dt {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.mp-card__info dd {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text);
+}
+.mp-card__info b {
+  display: block;
+  font-weight: 500;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mp-card__info .is-open { color: var(--ok); }
+.mp-card__info .is-closed { color: var(--danger); }
+.mp-card__spec {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.mp-card__ctas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.mp-card__ctas .btn {
+  justify-content: center;
+}
+
+/* ───── HUD ───── */
+.mp__hud {
+  position: absolute;
+  z-index: 2;
+  right: var(--pad);
+  top: calc(var(--header-h) + 20px);
+  display: grid;
+  justify-items: end;
+  gap: 14px;
+  pointer-events: none;
+}
+.mp__filters {
+  display: flex;
+  gap: 4px;
+  pointer-events: auto;
+}
+.mp__filters button {
+  padding: 7px 12px;
+  border: 1px solid var(--line-2);
+  background: rgb(var(--bg-rgb) / 0.8);
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.mp__filters button:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+.mp__filters button[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.mp__where {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.mp__where b {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.mp__where [data-mp-clock] {
+  color: var(--accent);
+}
+
+.mp__bar {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--pad) + clamp(330px, 24vw, 420px) + 24px);
+  right: var(--pad);
+  bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  pointer-events: none;
+}
+.mp__hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mp__hints span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.mp__hints .key {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--accent);
+}
+.mp__zoom {
+  display: flex;
+  pointer-events: auto;
+}
+.mp__zoom button {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  margin-left: -1px;
+  background: rgb(var(--bg-rgb) / 0.85);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s, border-color 0.2s;
+}
+.mp__zoom button[data-reset] {
+  font-size: 10px;
+}
+.mp__zoom button:hover {
+  position: relative;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+/* ───── responsive ───── */
+@media (max-height: 960px) and (min-width: 901px) {
+  .mp__lead,
+  .mp-card__spec {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .mp__hints {
+    display: none;
+  }
+  .mp__bar {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 900px) {
+  .mp__where {
+    display: none;
+  }
+}
+
+/* ───── drop-down bar (phones only) ───── */
+.mp__drop {
+  display: none;
+}
+
+/* ───── phones / tablets: the map is the whole screen, contacts drop down from the top ───── */
+@media (max-width: 900px) {
+  html:has(body[data-page="map"]),
+  body[data-page="map"] {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .mp {
+    padding-bottom: 0;
+  }
+  .mp__stage {
+    height: 100dvh;
+    min-height: 0;
+    border-bottom: 0;
+  }
+  .mp__panel {
+    --c: 14px;
+    position: absolute;
+    z-index: 4;
+    left: var(--pad);
+    right: var(--pad);
+    top: calc(var(--header-h) + 6px);
+    bottom: auto;
+    width: auto;
+    margin: 0;
+    max-height: 58px;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    background: rgb(10 12 13 / 0.94);
+    backdrop-filter: blur(8px);
+    transition: max-height 0.5s var(--ease-out), border-color 0.3s;
+  }
+  .mp__panel::before,
+  .mp__panel::after {
+    display: none;
+  }
+  .mp__panel.is-open {
+    max-height: calc(100dvh - var(--header-h) - 84px);
+    border-color: var(--muted);
+  }
+  /* only the branch list scrolls; the bar and the contact card stay put */
+  .mp__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+  }
+  .mp__list-head,
+  .mp-card {
+    flex: none;
+  }
+  .mp-card__spec {
+    display: none;
+  }
+  .mp__drop {
+    --flash: 0;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    flex: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto 14px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 56px;
+    padding: 0 16px 0 18px;
+    background: rgb(10 12 13 / 0.96);
+    box-shadow: inset 0 0 0 999px rgb(var(--accent-rgb) / calc(var(--flash) * 0.14));
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+  }
+  .mp__drop-code {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .mp__drop-name {
+    overflow: hidden;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .mp__drop-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .mp__drop-state::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--danger);
+  }
+  .mp__drop-state.is-open {
+    color: var(--ok);
+  }
+  .mp__drop-state.is-open::before {
+    background: var(--ok);
+  }
+  .mp__drop-chev {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    translate: 0 -3px;
+    rotate: 45deg;
+    transition: rotate 0.35s var(--ease-out), translate 0.35s var(--ease-out);
+  }
+  .mp__panel.is-open .mp__drop-chev {
+    rotate: 225deg;
+    translate: 0 2px;
+  }
+  /* the page title stays for screen readers; the bar is the visible heading */
+  .mp__head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mp__list-head {
+    padding-top: 14px;
+  }
+  .mp-card {
+    margin-top: 0;
+  }
+  .mp-card__ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .mp-card__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* filters along the bottom edge, zoom just above them on the right */
+  .mp__hud {
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    justify-items: stretch;
+  }
+  .mp__filters {
+    flex-wrap: nowrap;
+    padding: 0 var(--pad);
+  }
+  .mp__filters::-webkit-scrollbar {
+    display: none;
+  }
+  .mp__filters button {
+    flex: 1 1 auto;
+    padding: 11px 6px;
+    white-space: nowrap;
+  }
+  .mp__bar {
+    left: auto;
+    right: var(--pad);
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  .mp__zoom button {
+    min-width: 44px;
+    min-height: 40px;
+  }
+}
+
+/* tablets / small laptops: the city readout would sit on top of the pins */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .mp__where {
+    display: none;
+  }
+}

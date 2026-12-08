@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Lab — NEXFORM</title>
+    <meta name="description" content="Inside NEXFORM: the archive, the timeline and the rippers who sign off every implant." />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="canonical" href="%VITE_SITE_URL%/lab/" />
+    <!-- social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEXFORM" />
+    <meta property="og:title" content="The Lab — NEXFORM" />
+    <meta property="og:description" content="Inside NEXFORM: the archive, the timeline and the rippers who sign off every implant." />
+    <meta property="og:url" content="%VITE_SITE_URL%/lab/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/assets/og/og-lab.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rippers at work in Sublevel 04: a technician assembling a micro-implant under a microscope" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Lab — NEXFORM" />
+    <meta name="twitter:description" content="Inside NEXFORM: the archive, the timeline and the rippers who sign off every implant." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/assets/og/og-lab.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <!-- page transition: paint covered when we arrive through one (see src/js/transit.js) -->
+    <script>try{sessionStorage.getItem('nxf-transit')&&document.documentElement.classList.add('is-transit')}catch(e){}</script>
+    <style>html.is-transit::after{content:"";position:fixed;inset:0;z-index:99;background:#08090a}</style>
+    <!-- hide the raw markup until the stylesheet is in (dev injects CSS from JS); main.js adds .is-ready -->
+    <style>html{background:#08090a}html:not(.is-ready) body{visibility:hidden}</style>
+    <script>setTimeout(function(){document.documentElement.classList.add('is-ready')},4000)</script>
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-page="lab">
+    <!-- ───────── SVG defs ───────── -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="fx-rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx="-6" dy="0" result="r2" />
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+          <feOffset in="gb" dx="5" dy="0" result="gb2" />
+          <feBlend in="r2" in2="gb2" mode="screen" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- ───────── Global FX ───────── -->
+    <div class="fx-screen" aria-hidden="true">
+      <div class="fx-noise"></div>
+      <div class="fx-scan"></div>
+      <div class="fx-roll"></div>
+      <div class="fx-vignette"></div>
+    </div>
+    <div class="fx-drop" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor__dot"><span class="cursor__meta" data-cursor-meta>0000:0000</span></div>
+    </div>
+
+    <!-- ───────── Header ───────── -->
+    <header class="header" data-header>
+      <a class="brand" href="/" aria-label="NEXFORM home">
+        <svg class="brand__mark" viewBox="218 212 818 836">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+        <span class="brand__word">NEXFORM<sup>®</sup></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="key" type="button" data-nav-step="-1" aria-label="Previous page" title="Previous page (Q)">Q</button>
+        <a class="nav__link" href="/">Home</a>
+        <a class="nav__link" href="/vault/">Vault</a>
+        <a class="nav__link" href="/map/">Map</a>
+        <a class="nav__link is-active" href="/lab/" aria-current="page">Lab</a>
+        <button class="key" type="button" data-nav-step="1" aria-label="Next page" title="Next page (E)">E</button>
+      </nav>
+      <div class="header__right">
+        <span class="status">Link online</span>
+        <a class="btn btn--primary btn--sm chamfer" href="/#reserve">
+          <span class="btn__label">Reserve</span>
+        </a>
+      </div>
+      <span class="header__line"></span>
+    </header>
+
+    <main class="lb" data-lb>
+      <!-- ───────── HERO ───────── -->
+      <section class="lb__hero">
+        <div class="lb__bg" aria-hidden="true">
+          <span class="lb__bgword">−38M</span>
+          <span class="lb__bgline lb__bgline--h"></span>
+          <span class="lb__bgline lb__bgline--v"></span>
+          <span class="cross lb__cross lb__cross--a"></span>
+          <span class="cross lb__cross lb__cross--b"></span>
+          <span class="cross lb__cross lb__cross--c"></span>
+          <span class="lb__side mono"><b>NXF-LAB-04</b><i></i>Access // rippers &amp; patients only</span>
+          <span class="lb__coord lb__coord--a mono">N 37.7°&nbsp;&nbsp;W 122.4°</span>
+          <span class="lb__coord lb__coord--b mono">Air 18.2 °C // Hum 41%</span>
+        </div>
+        <div class="lb__hero-grid">
+          <div class="lb__intro">
+            <p class="hud-label" data-scramble>Lab // Sublevel_04 // Obsidian Bay</p>
+            <h1 class="lb__title"><span class="line"><span class="tex">The</span> <span class="tex tex--accent">Lab.</span></span></h1>
+            <p class="lb__lead">
+              A decommissioned city morgue four floors under Obsidian Bay. Twelve rippers, one chair per bay and one rule:
+              <strong>nobody leaves worse than they came in.</strong>
+            </p>
+            <div class="lb__ctas">
+              <a class="btn btn--primary chamfer" href="#archive"><span class="btn__label">Open the archive</span></a>
+              <a class="btn btn--ghost chamfer" href="#rippers"><span class="btn__stripes"></span><span class="btn__label">Meet the rippers</span></a>
+            </div>
+          </div>
+
+          <figure class="lb__visual" data-asset>
+            <img src="/assets/img/lab-hero.webp" data-fallback="/assets/img/lab-01.webp" width="1584" height="990" alt="Rippers at work in Sublevel 04: a technician assembling a micro-implant under a microscope" fetchpriority="high" />
+            <div class="asset-missing" aria-hidden="true"><span class="mono"><b>●</b> awaiting asset // lab-hero</span></div>
+            <span class="lb__visual-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="lb__visual-rec mono" aria-hidden="true"><i></i>Cam 04 // bay 2 // live</span>
+            <span class="lb__visual-coords mono" aria-hidden="true" data-lb-clock>00:00:00</span>
+          </figure>
+        </div>
+
+        <dl class="lb__meta mono">
+          <div><dt>Founded</dt><dd>2079</dd></div>
+          <div><dt>Rippers on staff</dt><dd>12</dd></div>
+          <div><dt>Installs</dt><dd data-lb-count="4112">0</dd></div>
+          <div><dt>Rejection rate</dt><dd>0.4%</dd></div>
+          <div><dt>Depth</dt><dd>&minus;38 m</dd></div>
+          <div><dt>Archive</dt><dd class="is-ok">Declassified</dd></div>
+        </dl>
+      </section>
+
+      <!-- ───────── ARCHIVE ───────── -->
+      <section class="lb__sec" id="archive" aria-labelledby="lb-arc-title">
+        <header class="sec-head">
+          <div>
+            <p class="hud-label" data-scramble>01 // Archive</p>
+            <h2 class="lb__h2" id="lb-arc-title"><span class="tex">Open the</span> <span class="tex tex--accent">files.</span></h2>
+          </div>
+          <p class="sec-head__brief" data-brief="Brief // 01">
+            Seven years of paperwork from a company that started on a morgue table. Some of it is still redacted — the lawyers
+            asked nicely.
+          </p>
+        </header>
+        <div class="lb-arc">
+          <div class="lb-arc__list" role="tablist" aria-label="Archive files" data-lb-files></div>
+          <article class="lb-arc__viewer chamfer" role="tabpanel" data-lb-viewer></article>
+        </div>
+      </section>
+
+      <!-- ───────── COLD STORAGE (full-bleed band) ───────── -->
+      <section class="lb-band" aria-label="Cold storage">
+        <figure class="lb-band__media">
+          <img src="/assets/img/lab-corridor.webp" width="1584" height="990" alt="The old morgue corridor: steel drawers pulled open, implants resting on black foam" loading="lazy" />
+        </figure>
+        <div class="lb-band__copy">
+          <p class="hud-label">Cold storage // Corridor C</p>
+          <p class="lb-band__text">The drawers used to hold the dead. <span>Now they hold the drop.</span></p>
+          <dl class="lb-band__stats mono">
+            <div><dt>Drawers</dt><dd>212</dd></div>
+            <div><dt>Held at</dt><dd>4 °C</dd></div>
+            <div><dt>Units waiting</dt><dd>12 516</dd></div>
+          </dl>
+        </div>
+        <span class="lb-band__tag lb-band__tag--a mono" aria-hidden="true">Cam 11 // corridor C</span>
+        <span class="lb-band__tag lb-band__tag--b mono" aria-hidden="true">Sublevel 04 // −38 m</span>
+      </section>
+
+      <!-- ───────── TIMELINE ───────── -->
+      <section class="lb__sec" id="timeline" aria-labelledby="lb-tl-title">
+        <header class="sec-head">
+          <div>
+            <p class="hud-label" data-scramble>02 // Timeline</p>
+            <h2 class="lb__h2" id="lb-tl-title"><span class="tex">How we</span> <span class="tex tex--accent">got here.</span></h2>
+          </div>
+          <p class="sec-head__brief" data-brief="Brief // 02">
+            From the year the public clinics went dark to the drop that puts six lines of chrome on the street.
+          </p>
+        </header>
+        <div class="lb-tl" data-lb-tl>
+          <div class="lb-tl__side">
+            <div class="lb-tl__sticky">
+              <span class="mono lb-tl__label">Year // 2071 — 2086</span>
+              <b class="lb-tl__year" data-lb-year>2071</b>
+              <span class="lb-tl__bar"><i data-lb-progress></i></span>
+              <span class="mono lb-tl__count"><span data-lb-step>01</span> / <span data-lb-total>07</span></span>
+            </div>
+          </div>
+          <ol class="lb-tl__list" data-lb-events></ol>
+        </div>
+      </section>
+
+      <!-- ───────── RIPPERS ───────── -->
+      <section class="lb__sec" id="rippers" aria-labelledby="lb-team-title">
+        <header class="sec-head">
+          <div>
+            <p class="hud-label" data-scramble>03 // Rippers</p>
+            <h2 class="lb__h2" id="lb-team-title"><span class="tex">Steady</span> <span class="tex tex--accent">hands.</span></h2>
+          </div>
+          <p class="sec-head__brief" data-brief="Brief // 03">
+            The four people who sign off every unit of Drop&nbsp;01. Between them: 3&#8239;900 installs and one very famous arm.
+          </p>
+        </header>
+        <div class="lb-team" data-lb-team></div>
+      </section>
+
+      <!-- ───────── JOIN ───────── -->
+      <section class="lb__sec">
+        <div class="lb-join chamfer" id="careers">
+          <div class="lb-join__copy">
+            <p class="hud-label">Careers // Rippers wanted</p>
+            <h2 class="lb__h2"><span class="tex">Got steady</span> <span class="tex tex--accent">hands?</span></h2>
+            <p>
+              We are hiring for Sublevel 05. Bring a license, a clean record of installs and the kind of patience that does not
+              show up on a résumé.
+            </p>
+            <div class="lb__ctas">
+              <a class="btn btn--primary chamfer" href="/line/"><span class="btn__label">Open encrypted line</span></a>
+              <a class="btn btn--ghost chamfer" href="/vault/"><span class="btn__stripes"></span><span class="btn__label">See what we build</span></a>
+            </div>
+          </div>
+          <ul class="lb-join__req mono">
+            <li><i>01</i>Valid ripper license, Obsidian Bay or equivalent</li>
+            <li><i>02</i>300+ logged installs, zero flatlines</li>
+            <li><i>03</i>Hands that pass a 0.2 mm tremor test</li>
+            <li><i>04</i>Comfortable working 38 m underground</li>
+            <li><i>05</i>No outstanding warrants (minor ones negotiable)</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ft" data-ft>
+      <div class="ft__top">
+        <div class="ft__brand">
+          <a class="brand" href="/" aria-label="NEXFORM home">
+            <svg class="brand__mark" viewBox="218 212 818 836" aria-hidden="true">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+            <span class="brand__word">NEXFORM</span>
+          </a>
+          <p class="ft__tag">Street-grade chrome.<br />Clinic-grade precision.</p>
+          <span class="status">All systems nominal</span>
+        </div>
+
+        <nav class="ft__col" aria-label="Site">
+          <p class="ft__col-title mono">Navigate</p>
+          <a href="/">Home</a>
+          <a href="/vault/">Vault</a>
+          <a href="/map/">Map</a>
+          <a href="/lab/">Lab</a>
+        </nav>
+        <nav class="ft__col" aria-label="Support">
+          <p class="ft__col-title mono">Support</p>
+          <a href="/map/">Find a ripper</a>
+          <a href="/support/#warranty">Warranty &amp; recalls</a>
+          <a href="/support/#firmware">Firmware patches</a>
+          <a href="/support/#repossession">Repossession FAQ</a>
+        </nav>
+        <nav class="ft__col" aria-label="Signal">
+          <p class="ft__col-title mono">Signal</p>
+          <a href="/line/">Encrypted line</a>
+          <a href="/logs/">Street logs</a>
+          <a href="/lab/#archive">The archive</a>
+        </nav>
+
+        <button class="ft__up" type="button" data-ft-up aria-label="Back to top">
+          <span class="mono">Back to top</span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h12M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+        </button>
+      </div>
+
+      <div class="ft__bottom mono">
+        <span>© 2086 NEXFORM Biotech // Obsidian Bay // All bodies reserved</span>
+        <span>Concept project — fictional brand, portfolio work</span>
+        <span data-ft-clock>LOCAL 00:00:00</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

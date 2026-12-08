@@ -1,0 +1,7 @@
+# normalise line endings in the repo; binaries stay untouched
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,315 @@
+/* ═════════════ FINE PRINT / WARNINGS ═════════════ */
+.fp {
+  position: relative;
+  overflow-x: clip;
+  padding-bottom: 120px;
+}
+
+/* crossed hazard tapes */
+.fp__tapes {
+  position: relative;
+  height: 150px;
+}
+.fp__tape {
+  position: absolute;
+  /* wide enough that the scroll-in slide (±12%) never shows a cut end */
+  left: -20vw;
+  right: -20vw;
+  top: 50%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--bg);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fp__tape--a {
+  z-index: 2;
+  background: var(--accent);
+  background-image: var(--grain, none);
+  background-size: 180px 180px;
+  background-blend-mode: multiply;
+  transform: translateY(-50%) rotate(-2.4deg);
+}
+.fp__tape--b {
+  background: var(--danger);
+  transform: translateY(-50%) rotate(2deg);
+  opacity: 0.9;
+}
+/* hazard stripes on the tape edges */
+.fp__tape::before,
+.fp__tape::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(-45deg, var(--bg) 0 7px, transparent 7px 14px);
+}
+.fp__tape::before { top: 0; }
+.fp__tape::after { bottom: 0; }
+.fp__tape-track {
+  display: flex;
+  width: max-content;
+  animation: tape 38s linear infinite;
+}
+.fp__tape--b .fp__tape-track {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+.fp__tape-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+}
+.fp__tape-track i {
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 15px solid currentColor;
+}
+@keyframes tape {
+  to { transform: translateX(-50%); }
+}
+
+.fp__inner {
+  position: relative;
+  padding: 72px var(--pad) 0;
+}
+.fp__inner::before {
+  content: "06";
+  position: absolute;
+  right: var(--pad);
+  top: -0.1em;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 34vh;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line);
+  pointer-events: none;
+}
+
+.fp__title {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(48px, 5vw, 96px);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.tex--danger {
+  --tex-color: var(--danger);
+}
+
+/* ───── warning cards ───── */
+.fp__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 56px;
+}
+/* border + fill as two clipped layers, so the cut corner keeps its outline */
+.warn {
+  --k: var(--accent);
+  --c: 16px;
+  --border: var(--line-2);
+  position: relative;
+  isolation: isolate;
+  padding: 18px 22px 24px;
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  transition: transform 0.3s var(--ease-out);
+}
+.warn[data-lvl="high"] { --k: var(--danger); }
+.warn[data-lvl="low"] { --k: var(--ok); }
+.warn::before,
+.warn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+.warn::before {
+  inset: 0;
+  background: var(--border);
+  clip-path: inherit;
+  transition: background-color 0.3s;
+}
+/* fill with the risk-level stripe on the left edge */
+.warn::after {
+  inset: 1px;
+  background: linear-gradient(90deg, var(--k) 0 3px, var(--panel) 3px);
+  clip-path: polygon(0 0, calc(100% - var(--c) + 0.4px) 0, 100% calc(var(--c) - 0.4px), 100% 100%, 0 100%);
+}
+.warn:hover {
+  --border: var(--k);
+  transform: translateY(-3px);
+}
+.warn__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.warn__lvl {
+  margin-left: auto;
+  color: var(--k);
+}
+.warn__sign {
+  position: relative;
+  width: 22px;
+  height: 19px;
+  background: var(--k);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.warn__sign::after {
+  content: "!";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--bg);
+}
+.warn:hover .warn__sign {
+  animation: warn-jitter 0.3s steps(3) 2;
+}
+@keyframes warn-jitter {
+  33% { transform: translateX(-2px); }
+  66% { transform: translateX(2px); }
+}
+.warn__title {
+  margin-top: 22px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(26px, 2vw, 34px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.warn__text {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* ───── redacted clause ───── */
+.fp__clause {
+  position: relative;
+  margin-top: 72px;
+  max-width: 980px;
+  font-size: 12px;
+  line-height: 2.1;
+  color: var(--muted);
+}
+.redact {
+  position: relative;
+  padding: 2px 4px;
+  color: transparent;
+  background: repeating-linear-gradient(-45deg, var(--line-2) 0 4px, #2a2f33 4px 8px);
+  cursor: help;
+  transition: color 0.2s, background-color 0.2s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.redact:hover,
+.redact:focus-visible {
+  color: var(--danger);
+  background: rgb(var(--danger-rgb) / 0.1);
+  outline: 1px solid rgb(var(--danger-rgb) / 0.5);
+  outline-offset: 0;
+}
+
+/* ───── responsive ───── */
+@media (max-width: 1100px) {
+  .fp__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .fp__tapes {
+    height: 110px;
+  }
+  .fp__tape {
+    height: 36px;
+    font-size: 17px;
+  }
+  .fp__inner {
+    padding-top: 48px;
+  }
+  .fp__inner::before {
+    font-size: 180px;
+  }
+}
+@media (max-width: 600px) {
+  .fp__grid {
+    margin-top: 36px;
+  }
+}
+
+.fp__doc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  font-size: 10px;
+  color: var(--dim);
+}
+.fp__barcode {
+  width: 160px;
+  height: 22px;
+  opacity: 0.5;
+  background: repeating-linear-gradient(90deg,
+    var(--muted) 0 2px, transparent 2px 4px, var(--muted) 4px 5px, transparent 5px 8px,
+    var(--muted) 8px 11px, transparent 11px 12px, var(--muted) 12px 13px, transparent 13px 17px);
+}
+
+/* phones: the outlined section number only crowds the title */
+@media (max-width: 760px) {
+  .fp__inner::before {
+    display: none;
+  }
+}
+
+/* phones: warnings in two rows that slide sideways */
+@media (max-width: 600px) {
+  .fp__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: min(80vw, 320px);
+    gap: 10px;
+    margin: 24px calc(var(--pad) * -1) 0;
+    padding: 0 var(--pad) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--pad);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .fp__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .fp__grid > * {
+    scroll-snap-align: start;
+  }
+  .fp__inner {
+    padding-top: 36px;
+  }
+  .fp__doc {
+    margin-top: 28px;
+  }
+}

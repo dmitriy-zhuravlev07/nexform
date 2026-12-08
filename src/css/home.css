@@ -1,0 +1,632 @@
+/* ═════════════ HERO ═════════════ */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 720px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* faint grid floor */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: center center;
+  opacity: 0.35;
+  -webkit-mask: radial-gradient(ellipse 70% 60% at 60% 50%, #000 10%, transparent 75%);
+  mask: radial-gradient(ellipse 70% 60% at 60% 50%, #000 10%, transparent 75%);
+}
+
+/* giant background wordmark */
+.hero__word {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 47%;
+  translate: -50% -50%;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 27.5vw;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+.hero__word span {
+  display: block;
+}
+.hero__word-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-2);
+}
+/* arm geometry (cut-out image 1708×1370) — shared by visual, ring, tags */
+.hero {
+  --dock-b: calc(44px + clamp(28px, 5vh, 64px));
+  --arm-w: min(70vw, 124vh);
+  --arm-h: calc(var(--arm-w) / 1.2487);
+  --arm-x: calc(105vw - var(--arm-w)); /* left edge, right side bleeds 5vw off-screen */
+  --arm-y: -11vh;
+}
+
+/* ring behind the visual — locked on the palm */
+.hero__ring {
+  position: absolute;
+  z-index: -1;
+  /* centre of the open hand (palm + fingers) in hero-arm-cut.webp */
+  left: calc(var(--arm-x) + var(--arm-w) * 0.29);
+  top: calc(var(--arm-y) + var(--arm-h) * 0.685);
+  width: min(66vh, 46vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.hero__ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hero__ring .r-base {
+  fill: none;
+  stroke: rgb(var(--text-rgb) / 0.14);
+  stroke-width: 0.25;
+}
+.hero__ring .r-dash {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 0.25;
+  stroke-dasharray: 0.4 1.6;
+}
+.hero__ring .r-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.5;
+  filter: drop-shadow(0 0 1.5px var(--accent));
+}
+.hero__ring .r-arc--danger {
+  stroke: var(--danger);
+  filter: none;
+}
+.hero__ring .r-ticks line {
+  stroke: var(--muted);
+  stroke-width: 0.2;
+}
+.hero__ring-glow {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.13), transparent 65%);
+  filter: blur(20px);
+}
+
+/* main visual */
+.hero__visual {
+  position: absolute;
+  z-index: 1;
+  left: var(--arm-x);
+  top: var(--arm-y);
+  width: var(--arm-w);
+  height: var(--arm-h);
+  margin: 0;
+}
+.hero__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* accent rim-light that breathes */
+.hero__visual-glow {
+  position: absolute;
+  left: 58%;
+  top: -4%;
+  width: 46%;
+  height: 60%;
+  background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.16), transparent);
+  filter: blur(30px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* anchored HUD callouts (positions in % of the arm image) */
+.callout {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  translate: 0 -50%;
+}
+.callout__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--accent);
+  transform: rotate(45deg);
+  flex: none;
+  translate: -4px 0;
+}
+.callout__dot::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: var(--accent);
+}
+.callout__line {
+  width: var(--len, 70px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), rgb(var(--accent-rgb) / 0.3));
+  transform-origin: left;
+}
+.callout__label {
+  padding: 6px 10px 7px;
+  background: rgb(var(--bg-rgb) / 0.86);
+  border-left: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.callout__label b {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1.1;
+}
+.callout__label .mono {
+  font-size: 10px;
+  color: var(--muted);
+}
+.callout--down {
+  flex-direction: column;
+  align-items: flex-start;
+  translate: 0 0;
+}
+.callout--down .callout__dot {
+  translate: -4px -4px;
+}
+.callout--down .callout__line {
+  width: 1px;
+  height: var(--len, 70px);
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--accent), rgb(var(--accent-rgb) / 0.3));
+  margin-top: -4px;
+}
+.callout--left {
+  flex-direction: row-reverse;
+  translate: -100% -50%;
+}
+.callout--left .callout__dot {
+  translate: 4px 0;
+}
+.callout--left .callout__line {
+  transform-origin: right;
+  background: linear-gradient(270deg, var(--accent), rgb(var(--accent-rgb) / 0.3));
+}
+.callout--left .callout__label {
+  border-left: 0;
+  border-right: 2px solid var(--accent);
+  text-align: right;
+}
+
+/* placeholder until the generated asset lands */
+.asset-missing {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+}
+.is-missing .asset-missing {
+  display: grid;
+}
+.is-missing img {
+  display: none;
+}
+.asset-missing svg {
+  width: 38%;
+  height: auto;
+  color: rgb(var(--accent-rgb) / 0.85);
+  filter: drop-shadow(0 0 18px rgb(var(--accent-rgb) / 0.35));
+  -webkit-mask: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.35) 2px 4px);
+  mask: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.35) 2px 4px);
+}
+.asset-missing .mono {
+  position: absolute;
+  bottom: 12%;
+  color: var(--muted);
+}
+.asset-missing .mono b {
+  color: var(--danger);
+  font-weight: 400;
+}
+
+/* content block */
+.hero__content {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  /* vertically centred in the band between the header and the ticker tape (44px);
+     `translate` stays separate from the GSAP scroll-out transform */
+  top: calc(var(--header-h) + (100% - var(--header-h) - 44px) / 2);
+  translate: 0 -50%;
+  max-width: 760px;
+}
+.hero__content .hud-label {
+  margin-bottom: 18px;
+}
+.hero__title {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(76px, 10.2vw, 188px);
+  line-height: 0.82;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.hero__title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.02em;
+}
+.hero__title .line > span {
+  display: inline-block;
+}
+.hero__title .caret {
+  display: inline-block;
+  width: 0.38em;
+  height: 0.09em;
+  margin-left: 0.04em;
+  background: var(--accent);
+  vertical-align: baseline;
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+.hero__lead {
+  margin-top: 24px;
+  max-width: 440px;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.hero__lead strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.hero__ctas {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* telemetry panel — docked above the countdown */
+.telemetry {
+  --c: 14px;
+  --fill: var(--panel);
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  bottom: calc(var(--dock-b) + 128px);
+  width: 300px;
+  padding: 14px 18px 14px;
+}
+.telemetry__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.telemetry__head .hud-label {
+  margin-right: auto;
+}
+.telemetry__bpm {
+  margin-right: 14px;
+  color: var(--text);
+}
+.telemetry__bpm small {
+  font-size: 1em;
+  color: var(--muted);
+  margin-left: 3px;
+}
+.telemetry__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.telemetry__cell {
+  padding: 8px 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 1px solid var(--line);
+}
+.telemetry__cell:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.telemetry__cell .mono {
+  font-size: 10px;
+  color: var(--muted);
+}
+.telemetry__val {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.telemetry__val small {
+  font-size: 0.55em;
+  color: var(--muted);
+  margin-left: 2px;
+}
+.telemetry canvas {
+  width: 100%;
+  height: 22px;
+  margin-top: 8px;
+}
+
+/* countdown */
+.countdown {
+  --c: 14px;
+  --fill: var(--panel);
+  --border: #5c6a1c;
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  bottom: var(--dock-b);
+  width: 300px;
+  padding: 14px 18px 16px;
+}
+.countdown__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+.countdown__head .mono:last-child {
+  color: var(--accent);
+}
+.countdown__digits {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 46px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.countdown__unit .mono {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.countdown__sep {
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+/* side vertical meta */
+.hero__side {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  top: calc(var(--header-h) + 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--dim);
+}
+.hero__side .mono {
+  color: var(--dim);
+}
+/* on short screens the centred hero copy rises into the readout's spot */
+@media (max-height: 900px) {
+  .hero__side {
+    display: none;
+  }
+}
+.hero__side .mono b {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* floating crosshairs + coordinates on the visual */
+/* faint registration marks — background decoration only */
+.hero__marks .cross {
+  width: 11px;
+  height: 11px;
+  opacity: 0.45;
+}
+.hero__marks .cross::before { left: 5px; }
+.hero__marks .cross::after { top: 5px; }
+.hero__marks .cross::before,
+.hero__marks .cross::after { background: var(--line-2); }
+.hero__marks .cross:nth-child(1) { left: 33%; top: 19%; }
+.hero__marks .cross:nth-child(2) { left: 57%; top: 10.5%; }
+.hero__scroll {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(44px + 22px);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.hero__scroll > * {
+  transition: opacity 0.4s var(--ease-out), translate 0.4s var(--ease-out);
+}
+.hero.is-scrolled .hero__scroll > * {
+  opacity: 0;
+  translate: 0 12px;
+}
+.hero__scroll i {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(var(--accent), transparent);
+  animation: drip 1.8s var(--ease-io) infinite;
+  transform-origin: top;
+}
+@keyframes drip {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ═════════════ TICKER ═════════════ */
+.ticker {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background: var(--accent);
+  color: var(--bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.ticker__track {
+  display: flex;
+  flex: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ticker__item .mono {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.ticker__x {
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
+}
+.ticker__barcode {
+  width: 60px;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 5px, transparent 5px 6px, currentColor 6px 7px, transparent 7px 10px);
+}
+
+/* ═════════════ Responsive ═════════════ */
+@media (max-width: 1100px) {
+  .telemetry,
+  .callout--shoulder {
+    display: none;
+  }
+  .hero {
+    --arm-w: min(86vw, 120vh);
+    --arm-x: calc(112vw - var(--arm-w));
+  }
+}
+@media (max-width: 760px) {
+  /* the arm reaches in from the top-right corner: shoulder under the header, fingertips past the left edge */
+  .hero {
+    --arm-w: 150vw;
+    --arm-x: -15vw;
+    --arm-y: -136px;
+  }
+  .hero__word {
+    top: 26%;
+  }
+  .hero__ring {
+    width: 82vw;
+  }
+  .callout,
+  .hero__side,
+  .hero__scroll,
+  .hero__marks {
+    display: none;
+  }
+  .countdown {
+    display: none;
+  }
+  .hero__content {
+    top: auto;
+    right: var(--pad);
+    bottom: var(--dock-b);
+    translate: none;
+  }
+  .hero__lead {
+    font-size: 17px;
+  }
+  /* full-size buttons only: .btn--sm keeps its compact size (vault inspector, dock, forms) */
+  .btn:not(.btn--sm) {
+    height: 50px;
+    font-size: 15px;
+  }
+}
+
+/* ───── tablets + small laptops: arm on the right half, copy on the left half, nothing overlapping ───── */
+@media (min-width: 761px) and (max-width: 1280px) {
+  .hero {
+    --arm-w: min(62vw, 100vh);
+    --arm-x: calc(106vw - var(--arm-w));
+    --arm-y: -2vh;
+  }
+  .hero__title {
+    font-size: clamp(60px, 8.4vw, 108px);
+  }
+  .hero__lead {
+    max-width: min(390px, 42vw);
+    font-size: 17px;
+  }
+  .hero__scroll,
+  .callout--shoulder,
+  .telemetry {
+    display: none;
+  }
+}
+/* portrait tablets: like phones — the arm across the top, the copy at the bottom */
+@media (min-width: 761px) and (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+  .hero {
+    /* as wide as the screen allows while the hand still clears the copy below it */
+    --arm-w: min(118vw, (100vh - 470px) * 1.25);
+    --arm-x: calc(104vw - var(--arm-w));
+    --arm-y: -40px;
+  }
+  .hero__content {
+    top: auto;
+    right: var(--pad);
+    bottom: var(--dock-b);
+    translate: none;
+  }
+  .hero__title {
+    font-size: clamp(80px, 12vw, 136px);
+  }
+  .hero__lead {
+    max-width: 520px;
+  }
+  .countdown,
+  .hero__side {
+    display: none;
+  }
+}

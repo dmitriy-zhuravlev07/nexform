@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.local
+
+# environment: only the template is tracked
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# local working material, not needed to run the site
+src-assets/
+PLAN.md
+ASSETS.md
+
+# editor / tooling / OS
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

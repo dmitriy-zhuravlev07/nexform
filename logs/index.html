@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Street logs — NEXFORM</title>
+    <meta name="description" content="Field notes from people living with NEXFORM chrome, in their own words." />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="canonical" href="%VITE_SITE_URL%/logs/" />
+    <!-- social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEXFORM" />
+    <meta property="og:title" content="Street logs — NEXFORM" />
+    <meta property="og:description" content="Field notes from people living with NEXFORM chrome, in their own words." />
+    <meta property="og:url" content="%VITE_SITE_URL%/logs/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/assets/og/og-home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The NEXFORM Helix Arm Mk.III reaching out of the dark next to the headline “Your next form”" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Street logs — NEXFORM" />
+    <meta name="twitter:description" content="Field notes from people living with NEXFORM chrome, in their own words." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/assets/og/og-home.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <!-- page transition: paint covered when we arrive through one (see src/js/transit.js) -->
+    <script>try{sessionStorage.getItem('nxf-transit')&&document.documentElement.classList.add('is-transit')}catch(e){}</script>
+    <style>html.is-transit::after{content:"";position:fixed;inset:0;z-index:99;background:#08090a}</style>
+    <!-- hide the raw markup until the stylesheet is in (dev injects CSS from JS); main.js adds .is-ready -->
+    <style>html{background:#08090a}html:not(.is-ready) body{visibility:hidden}</style>
+    <script>setTimeout(function(){document.documentElement.classList.add('is-ready')},4000)</script>
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-page="logs">
+    <!-- ───────── SVG defs ───────── -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="fx-rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx="-6" dy="0" result="r2" />
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+          <feOffset in="gb" dx="5" dy="0" result="gb2" />
+          <feBlend in="r2" in2="gb2" mode="screen" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- ───────── Global FX ───────── -->
+    <div class="fx-screen" aria-hidden="true">
+      <div class="fx-noise"></div>
+      <div class="fx-scan"></div>
+      <div class="fx-roll"></div>
+      <div class="fx-vignette"></div>
+    </div>
+    <div class="fx-drop" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor__dot"><span class="cursor__meta" data-cursor-meta>0000:0000</span></div>
+    </div>
+
+    <!-- ───────── Header ───────── -->
+    <header class="header" data-header>
+      <a class="brand" href="/" aria-label="NEXFORM home">
+        <svg class="brand__mark" viewBox="218 212 818 836">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+        <span class="brand__word">NEXFORM<sup>®</sup></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="key" type="button" data-nav-step="-1" aria-label="Previous page" title="Previous page (Q)">Q</button>
+        <a class="nav__link" href="/">Home</a>
+        <a class="nav__link" href="/vault/">Vault</a>
+        <a class="nav__link" href="/map/">Map</a>
+        <a class="nav__link" href="/lab/">Lab</a>
+        <button class="key" type="button" data-nav-step="1" aria-label="Next page" title="Next page (E)">E</button>
+      </nav>
+      <div class="header__right">
+        <span class="status">Link online</span>
+        <a class="btn btn--primary btn--sm chamfer" href="/#reserve">
+          <span class="btn__label">Reserve</span>
+        </a>
+      </div>
+      <span class="header__line"></span>
+    </header>
+
+    <main class="tx tx--logs" data-tx>
+      <!-- ───────── HEAD ───────── -->
+      <header class="tx__hero">
+        <span class="tx__bgword" aria-hidden="true">LOG</span>
+        <p class="hud-label" data-scramble>Signal // Street logs</p>
+        <h1 class="tx__title"><span class="line"><span class="tex">Street</span> <span class="tex tex--accent">logs.</span></span></h1>
+        <p class="tx__lead">
+          Field notes from people living with NEXFORM chrome. Unedited except for names, addresses and one very specific threat
+          to a landlord.
+        </p>
+        <div class="tx-filter mono" role="group" aria-label="Filter logs" data-log-filter>
+          <button type="button" data-line="all" aria-pressed="true">All lines</button>
+          <button type="button" data-line="helix" aria-pressed="false">HELIX</button>
+          <button type="button" data-line="oculus" aria-pressed="false">OCULUS</button>
+          <button type="button" data-line="synapse" aria-pressed="false">SYNAPSE</button>
+          <button type="button" data-line="pulse" aria-pressed="false">PULSE</button>
+          <button type="button" data-line="stride" aria-pressed="false">STRIDE</button>
+          <button type="button" data-line="derma" aria-pressed="false">DERMA</button>
+        </div>
+      </header>
+
+      <ol class="tx-logs">
+        <li class="tx-log-e" data-line="helix">
+          <div class="tx-log-e__meta mono">
+            <span class="tx-log-e__no">#0112</span>
+            <span>2086.03.02</span>
+            <span>Pier 9</span>
+            <a href="/implant/?id=helix">HELIX ARM Mk.III →</a>
+          </div>
+          <div class="tx-log-e__body">
+            <h2>Day 1 with the new hand</h2>
+            <p>Picked up an egg. It survived. Picked up my daughter. She survived and asked if I could do it again, higher. The ripper said to give it a week before I try the crane again.</p>
+            <p class="tx-log-e__by mono">— Halvard O., crane operator</p>
+          </div>
+        </li>
+        <li class="tx-log-e" data-line="oculus">
+          <div class="tx-log-e__meta mono">
+            <span class="tx-log-e__no">#0127</span>
+            <span>2086.03.19</span>
+            <span>Neon Mile</span>
+            <a href="/implant/?id=oculus">OCULUS-7 →</a>
+          </div>
+          <div class="tx-log-e__body">
+            <h2>I can read the menu from the street now</h2>
+            <p>Also the fine print on the menu. Also the health inspection notice the noodle bar hid behind the fridge. I still eat there. Some things you don’t want to see clearly.</p>
+            <blockquote>“Night mode is less a feature and more a personality.”</blockquote>
+            <p class="tx-log-e__by mono">— Suki M., night shift nurse</p>
+          </div>
+        </li>
+        <li class="tx-log-e" data-line="pulse">
+          <div class="tx-log-e__meta mono">
+            <span class="tx-log-e__no">#0141</span>
+            <span>2086.04.07</span>
+            <span>Pale Ward</span>
+            <a href="/implant/?id=pulse">PULSE CORE →</a>
+          </div>
+          <div class="tx-log-e__body">
+            <h2>Ran up the stairs for the first time in nine years</h2>
+            <p>Forty-two floors, because the lift was out. My old heart would have quit at six. At the top I wasn’t even out of breath, which was annoying, because I had planned a dramatic collapse for my neighbour.</p>
+            <p class="tx-log-e__by mono">— Agnes V., 71, retired</p>
+          </div>
+        </li>
+        <li class="tx-log-e" data-line="synapse">
+          <div class="tx-log-e__meta mono">
+            <span class="tx-log-e__no">#0158</span>
+            <span>2086.04.22</span>
+            <span>Kessler Heights</span>
+            <a href="/implant/?id=synapse">SYNAPSE//X →</a>
+          </div>
+          <div class="tx-log-e__body">
+            <h2>Week three: the quiet</h2>
+            <p>Nobody warns you about the quiet. The lattice filters the noise you never knew you were carrying — ads, pings, the hum of the building. For the first time since I was a kid I heard rain on the window and nothing else.</p>
+            <blockquote>“I thought I was buying speed. I bought silence.”</blockquote>
+            <p class="tx-log-e__by mono">— D. Ikeda, systems auditor</p>
+          </div>
+        </li>
+        <li class="tx-log-e" data-line="stride">
+          <div class="tx-log-e__meta mono">
+            <span class="tx-log-e__no">#0163</span>
+            <span>2086.05.01</span>
+            <span>Old Docks</span>
+            <a href="/implant/?id=stride">STRIDE-X →</a>
+          </div>
+          <div class="tx-log-e__body">
+            <h2>Delivery times: down 40%</h2>
+            <p>The legs don’t get tired, which means I do the whole east side in one loop. Tips are up. Shoes are the problem now — I go through a pair a week. Somebody please make chrome-rated sneakers.</p>
+            <p class="tx-log-e__by mono">— Benny “Two-Loop” A., courier</p>
+          </div>
+        </li>
+        <li class="tx-log-e" data-line="derma">
+          <div class="tx-log-e__meta mono">
+            <span class="tx-log-e__no">#0170</span>
+            <span>2086.05.14</span>
+            <span>Harbor</span>
+            <a href="/implant/?id=derma">DERMA SHELL →</a>
+          </div>
+          <div class="tx-log-e__body">
+            <h2>Got hit by a scooter. The scooter lost.</h2>
+            <p>Felt it like a pat on the back. The rider was fine, the scooter was not. I paid for the scooter anyway, because the ripper code says you don’t leave anyone worse than you found them. Pretty sure that counts.</p>
+            <p class="tx-log-e__by mono">— Rosa K., bike messenger</p>
+          </div>
+        </li>
+        <li class="tx-log-e" data-line="helix">
+          <div class="tx-log-e__meta mono">
+            <span class="tx-log-e__no">#0184</span>
+            <span>2086.05.30</span>
+            <span>Sublevel 04</span>
+            <a href="/implant/?id=helix">HELIX ARM Mk.III →</a>
+          </div>
+          <div class="tx-log-e__body">
+            <h2>Piano, eight months in</h2>
+            <p>Grip curve 3.1.4 changed everything. The arm finally knows the difference between a chord and a fist. I play at the bar on Harbor Street on Thursdays. Requests accepted, except the one everyone asks for.</p>
+            <p class="tx-log-e__by mono">— Mateo L., former welder</p>
+          </div>
+        </li>
+      </ol>
+
+      <section class="tx-cta chamfer" aria-label="Send a log">
+        <p class="hud-label">Your turn</p>
+        <p class="tx-cta__text">Living with our chrome? <span>Log it.</span></p>
+        <div class="tx-cta__btns">
+          <a class="btn btn--primary chamfer" href="/line/"><span class="btn__label">Send a log</span></a>
+          <a class="btn btn--ghost chamfer" href="/vault/"><span class="btn__stripes"></span><span class="btn__label">Browse the vault</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ft" data-ft>
+      <div class="ft__top">
+        <div class="ft__brand">
+          <a class="brand" href="/" aria-label="NEXFORM home">
+            <svg class="brand__mark" viewBox="218 212 818 836" aria-hidden="true">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+            <span class="brand__word">NEXFORM</span>
+          </a>
+          <p class="ft__tag">Street-grade chrome.<br />Clinic-grade precision.</p>
+          <span class="status">All systems nominal</span>
+        </div>
+
+        <nav class="ft__col" aria-label="Site">
+          <p class="ft__col-title mono">Navigate</p>
+          <a href="/">Home</a>
+          <a href="/vault/">Vault</a>
+          <a href="/map/">Map</a>
+          <a href="/lab/">Lab</a>
+        </nav>
+        <nav class="ft__col" aria-label="Support">
+          <p class="ft__col-title mono">Support</p>
+          <a href="/map/">Find a ripper</a>
+          <a href="/support/#warranty">Warranty &amp; recalls</a>
+          <a href="/support/#firmware">Firmware patches</a>
+          <a href="/support/#repossession">Repossession FAQ</a>
+        </nav>
+        <nav class="ft__col" aria-label="Signal">
+          <p class="ft__col-title mono">Signal</p>
+          <a href="/line/">Encrypted line</a>
+          <a href="/logs/">Street logs</a>
+          <a href="/lab/#archive">The archive</a>
+        </nav>
+
+        <button class="ft__up" type="button" data-ft-up aria-label="Back to top">
+          <span class="mono">Back to top</span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h12M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+        </button>
+      </div>
+
+      <div class="ft__bottom mono">
+        <span>© 2086 NEXFORM Biotech // Obsidian Bay // All bodies reserved</span>
+        <span>Concept project — fictional brand, portfolio work</span>
+        <span data-ft-clock>LOCAL 00:00:00</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

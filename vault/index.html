@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Vault — NEXFORM</title>
+    <meta name="description" content="NEXFORM Vault — the full Drop 01 inventory. Filter by system, inspect specs, compare chrome side by side." />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="canonical" href="%VITE_SITE_URL%/vault/" />
+    <!-- social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEXFORM" />
+    <meta property="og:title" content="The Vault — NEXFORM" />
+    <meta property="og:description" content="NEXFORM Vault — the full Drop 01 inventory. Filter by system, inspect specs, compare chrome side by side." />
+    <meta property="og:url" content="%VITE_SITE_URL%/vault/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/assets/og/og-vault.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Vault: the full Drop 01 implant inventory with filters by system and tier" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Vault — NEXFORM" />
+    <meta name="twitter:description" content="NEXFORM Vault — the full Drop 01 inventory. Filter by system, inspect specs, compare chrome side by side." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/assets/og/og-vault.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <!-- page transition: paint covered when we arrive through one (see src/js/transit.js) -->
+    <script>try{sessionStorage.getItem('nxf-transit')&&document.documentElement.classList.add('is-transit')}catch(e){}</script>
+    <style>html.is-transit::after{content:"";position:fixed;inset:0;z-index:99;background:#08090a}</style>
+    <!-- hide the raw markup until the stylesheet is in (dev injects CSS from JS); main.js adds .is-ready -->
+    <style>html{background:#08090a}html:not(.is-ready) body{visibility:hidden}</style>
+    <script>setTimeout(function(){document.documentElement.classList.add('is-ready')},4000)</script>
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-page="vault">
+    <!-- ───────── SVG defs ───────── -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="fx-rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx="-6" dy="0" result="r2" />
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+          <feOffset in="gb" dx="5" dy="0" result="gb2" />
+          <feBlend in="r2" in2="gb2" mode="screen" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- ───────── Global FX ───────── -->
+    <div class="fx-screen" aria-hidden="true">
+      <div class="fx-noise"></div>
+      <div class="fx-scan"></div>
+      <div class="fx-roll"></div>
+      <div class="fx-vignette"></div>
+    </div>
+    <div class="fx-drop" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__frame"><i></i><i></i><i></i><i></i></div>
+      <div class="cursor__dot"><span class="cursor__meta" data-cursor-meta>0000:0000</span></div>
+    </div>
+
+    <!-- ───────── Header ───────── -->
+    <header class="header" data-header>
+      <a class="brand" href="/" aria-label="NEXFORM home">
+        <svg class="brand__mark" viewBox="218 212 818 836">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+        <span class="brand__word">NEXFORM<sup>®</sup></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="key" type="button" data-nav-step="-1" aria-label="Previous page" title="Previous page (Q)">Q</button>
+        <a class="nav__link" href="/">Home</a>
+        <a class="nav__link is-active" href="/vault/" aria-current="page">Vault</a>
+        <a class="nav__link" href="/map/">Map</a>
+        <a class="nav__link" href="/lab/">Lab</a>
+        <button class="key" type="button" data-nav-step="1" aria-label="Next page" title="Next page (E)">E</button>
+      </nav>
+      <div class="header__right">
+        <span class="status">Link online</span>
+        <a class="btn btn--primary btn--sm chamfer" href="/#reserve">
+          <span class="btn__label">Reserve</span>
+        </a>
+      </div>
+      <span class="header__line"></span>
+    </header>
+
+    <main class="vt" data-vt>
+      <!-- ───────── HEAD ───────── -->
+      <section class="vt__intro">
+        <header class="vt__head sec-head">
+          <div>
+            <p class="hud-label" data-scramble>Vault // Inventory_NXF-01</p>
+            <h1 class="vt__title"><span class="tex">The</span> <span class="tex tex--accent">Vault.</span></h1>
+          </div>
+          <p class="vt__lead sec-head__brief" data-brief="Brief // Vault">
+            Every line of Drop&nbsp;01 in three tiers — Lite, Core, Apex. Filter by system, inspect the specs and stack up to
+            three side by side <strong>before</strong> a ripper ever touches you.
+          </p>
+        </header>
+        <dl class="vt__meta mono">
+          <div><dt>Items</dt><dd data-vt-count>18/18</dd></div>
+          <div><dt>Lines</dt><dd>06 &times; 3 tiers</dd></div>
+          <div><dt>Capacity</dt><dd>21 slots</dd></div>
+          <div><dt>Units per model</dt><dd>2&#8239;086</dd></div>
+          <div><dt>Next drop</dt><dd class="is-warn">Classified</dd></div>
+        </dl>
+      </section>
+
+      <!-- ───────── TOOLBAR ───────── -->
+      <div class="vt__bar">
+        <div class="vt__filters" role="radiogroup" aria-label="Filter by system" data-vt-filters></div>
+        <div class="vt__filters vt__filters--tier" role="radiogroup" aria-label="Filter by tier" data-vt-tierfilter></div>
+        <div class="vt__sort" role="radiogroup" aria-label="Sort" data-vt-sort>
+          <span class="mono vt__sort-label">Sort</span>
+        </div>
+        <button class="vt-mode mono" type="button" data-vt-mode aria-pressed="false">
+          <i aria-hidden="true"></i><span>Compare mode</span>
+        </button>
+      </div>
+
+      <!-- ───────── INVENTORY + INSPECTOR ───────── -->
+      <div class="vt__layout">
+        <div class="vt__inv" role="group" data-vt-grid aria-label="Inventory"></div>
+
+        <aside class="vt-insp chamfer" data-vt-insp aria-label="Inspector">
+          <div class="vt-insp__top mono">
+            <span>Inspect // <b data-i="code">—</b></span>
+            <span class="vt-insp__tier" data-i="tier"></span>
+          </div>
+          <div class="vt-insp__media">
+            <span class="vt-insp__grid" aria-hidden="true"></span>
+            <svg class="vt-insp__ring" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" class="vt-insp__ring-base" />
+              <circle cx="50" cy="50" r="46" class="vt-insp__ring-arc" pathLength="100" />
+              <circle cx="50" cy="50" r="40" class="vt-insp__ring-dash" />
+            </svg>
+            <img data-i="img" src="/assets/img/implant-helix-cut.webp" width="1000" height="1000" alt="" />
+            <span class="vt-insp__scan" aria-hidden="true"></span>
+          </div>
+          <p class="vt-insp__sys mono" data-i="sys"></p>
+          <h2 class="vt-insp__name" data-i="name"></h2>
+          <p class="vt-insp__line" data-i="line"></p>
+          <div class="vt-insp__tiers">
+            <div class="vt-insp__tier-switch" role="radiogroup" aria-label="Tier of this line" data-vt-tiers></div>
+            <button class="vt-insp__line-cmp mono" type="button" data-vt-cmp-line>Compare all 3 tiers</button>
+          </div>
+          <dl class="vt-insp__stats" data-i="stats"></dl>
+          <dl class="vt-insp__specs mono" data-i="specs"></dl>
+          <div class="vt-insp__foot">
+            <span class="vt-insp__price"><b data-i="price"></b><small class="mono">CR</small></span>
+            <div class="vt-insp__actions">
+              <button class="btn btn--ghost btn--sm chamfer vt-insp__cmp" type="button" data-vt-insp-cmp aria-pressed="false"><span class="btn__label">+ Compare</span></button>
+              <a class="btn btn--primary btn--sm chamfer" data-i="link" href="/implant/?id=helix"><span class="btn__label">Spec sheet</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ───────── COMPARE ───────── -->
+      <section class="vt-cmp" id="compare" aria-labelledby="cmp-title">
+        <header class="vt-cmp__head sec-head">
+          <div>
+            <p class="hud-label" data-scramble>Compare // Side_by_side</p>
+            <h2 class="vt-cmp__title" id="cmp-title"><span class="tex">Stack them</span> <span class="tex tex--accent">up.</span></h2>
+          </div>
+          <p class="sec-head__brief" data-brief="Brief // Compare">
+            Mark up to three items in the inventory, or load a whole line from the inspector. Best value in every row lights up — the ripper will still ask you twice.
+          </p>
+        </header>
+        <div class="vt-cmp__scroll">
+          <div class="vt-cmp__table" data-vt-cmp></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- compare tray -->
+    <div class="vt-dock chamfer" data-vt-dock hidden>
+      <span class="mono vt-dock__label"><span>Compare mode <b data-vt-dock-n>0</b>/3</span><small>Tap cards to add or remove</small></span>
+      <div class="vt-dock__slots" data-vt-dock-slots></div>
+      <a class="btn btn--primary btn--sm chamfer" href="#compare" data-vt-run><span class="btn__label">Run compare</span></a>
+      <button class="vt-dock__exit mono" type="button" data-vt-mode-exit aria-label="Exit compare mode"><i class="x" aria-hidden="true"></i></button>
+    </div>
+
+    <footer class="ft" data-ft>
+      <div class="ft__top">
+        <div class="ft__brand">
+          <a class="brand" href="/" aria-label="NEXFORM home">
+            <svg class="brand__mark" viewBox="218 212 818 836" aria-hidden="true">
+          <g fill="currentColor">
+            <g>
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <g transform="translate(1254 0) scale(-1 1)">
+              <path d="M575 215 C447 231 332 315 272 434 L382 453 C422 383 492 330 575 313 Z" />
+              <path d="M263 452 C240 495 225 542 221 590 L317 590 C320 563 328 537 338 515 C317 491 291 470 263 452 Z" />
+              <path d="M220 639 L383 639 L550 808 L550 941 L566 961 L566 1045 C410 1021 278 893 233 728 L325 728 C362 823 432 897 524 935 L524 854 L359 688 L225 688 C222 672 220 655 220 639 Z" />
+              <path d="M363 491 L542 491 L617 552 L617 1046 L598 1046 L598 807 L558 737 L558 619 L501 551 L449 548 Z" />
+            </g>
+            <circle class="head" cx="627" cy="427.5" r="56" style="fill: var(--accent)" />
+          </g>
+        </svg>
+            <span class="brand__word">NEXFORM</span>
+          </a>
+          <p class="ft__tag">Street-grade chrome.<br />Clinic-grade precision.</p>
+          <span class="status">All systems nominal</span>
+        </div>
+
+        <nav class="ft__col" aria-label="Site">
+          <p class="ft__col-title mono">Navigate</p>
+          <a href="/">Home</a>
+          <a href="/vault/">Vault</a>
+          <a href="/map/">Map</a>
+          <a href="/lab/">Lab</a>
+        </nav>
+        <nav class="ft__col" aria-label="Support">
+          <p class="ft__col-title mono">Support</p>
+          <a href="/map/">Find a ripper</a>
+          <a href="/support/#warranty">Warranty &amp; recalls</a>
+          <a href="/support/#firmware">Firmware patches</a>
+          <a href="/support/#repossession">Repossession FAQ</a>
+        </nav>
+        <nav class="ft__col" aria-label="Signal">
+          <p class="ft__col-title mono">Signal</p>
+          <a href="/line/">Encrypted line</a>
+          <a href="/logs/">Street logs</a>
+          <a href="/lab/#archive">The archive</a>
+        </nav>
+
+        <button class="ft__up" type="button" data-ft-up aria-label="Back to top">
+          <span class="mono">Back to top</span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h12M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+        </button>
+      </div>
+
+      <div class="ft__bottom mono">
+        <span>© 2086 NEXFORM Biotech // Obsidian Bay // All bodies reserved</span>
+        <span>Concept project — fictional brand, portfolio work</span>
+        <span data-ft-clock>LOCAL 00:00:00</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
