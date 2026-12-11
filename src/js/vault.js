@@ -93,30 +93,11 @@ export function initVault() {
   let stuckRaf = 0;
   const checkStuck = () => {
     stuckRaf = 0;
-    const stuck = bar.getBoundingClientRect().top <= headerH() + 0.5 && scrollY > 0;
-    if (stuck === bar.classList.contains('is-stuck')) return;
-    // phones compact the stuck bar; a bottom margin keeps the space it leaves, so the cards don't jump
-    // offsetTop, not the viewport rect: scroll anchoring would shift the rect along with the change
-    const next = bar.nextElementSibling;
-    const y0 = next.offsetTop;
-    bar.style.marginBottom = '';
-    bar.classList.toggle('is-stuck', stuck);
-    if (!stuck) return;
-    // margins collapse with the layout's own top margin, so measure and correct instead of guessing
-    let m = Math.max(0, y0 - next.offsetTop + parseFloat(getComputedStyle(next).marginTop));
-    bar.style.marginBottom = `${m}px`;
-    m += y0 - next.offsetTop;
-    bar.style.marginBottom = `${Math.max(0, m)}px`;
+    bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= headerH() + 0.5 && scrollY > 0);
   };
   addEventListener('scroll', () => (stuckRaf ||= requestAnimationFrame(checkStuck)), { passive: true });
-  // re-measure from the natural state: after the pickers are built (next frame) and on resize
-  const restick = () => {
-    bar.classList.remove('is-stuck');
-    bar.style.marginBottom = '';
-    checkStuck();
-  };
-  addEventListener('resize', () => requestAnimationFrame(restick));
-  requestAnimationFrame(restick);
+  addEventListener('resize', () => (stuckRaf ||= requestAnimationFrame(checkStuck)));
+  checkStuck();
   const family = (fam) => VAULT.filter((imp) => imp.family === fam);
 
   /* ── build ── */
