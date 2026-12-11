@@ -113,26 +113,39 @@ export function initCyberware() {
     }
   };
 
+  // readouts are rewritten only when what they show changes, not on every scroll frame
   let last = -1;
+  let lastPct = -1;
+  let lastN = -1;
+  let lastDone = null;
   const update = (p) => {
     p = gsap.utils.clamp(0, 1, p);
     if (p === last) return;
     last = p;
-    const pct = Math.round(p * 100);
     body.style.setProperty('--scan', `${p * 100}%`);
-    pctEl.innerHTML = `${pad(pct, 3)}<small>%</small>`;
-    beamEl.textContent = `Scan // ${pad(pct, 3)}%`;
+    const pct = Math.round(p * 100);
+    if (pct !== lastPct) {
+      lastPct = pct;
+      pctEl.innerHTML = `${pad(pct, 3)}<small>%</small>`;
+      beamEl.textContent = `Scan // ${pad(pct, 3)}%`;
+    }
     let n = 0;
     items.forEach((it) => {
       const on = p >= it.imp.spot[1] + 0.012;
       setFound(it, on);
       if (on) n++;
     });
-    foundEl.innerHTML = `${n}<small>/${items.length}</small>`;
+    if (n !== lastN) {
+      lastN = n;
+      foundEl.innerHTML = `${n}<small>/${items.length}</small>`;
+    }
     const done = p >= 0.999;
-    body.classList.toggle('is-done', done);
-    compatEl.textContent = done ? `${items.length}/${items.length} cleared` : 'pending';
-    compatEl.classList.toggle('ok', done);
+    if (done !== lastDone) {
+      lastDone = done;
+      body.classList.toggle('is-done', done);
+      compatEl.textContent = done ? `${items.length}/${items.length} cleared` : 'pending';
+      compatEl.classList.toggle('ok', done);
+    }
   };
 
   if (reduceMotion) {

@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { reduceMotion } from './utils.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// phones: the address bar showing / hiding is a resize; re-measuring every trigger then makes scroll stutter
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export let lenis = null;
 

@@ -85,6 +85,38 @@ export function initVault() {
   const cmpTable = $('[data-vt-cmp]', root);
   const dock = $('[data-vt-dock]');
   const byId = (id) => VAULT_BY_ID.get(id);
+
+  // sticky toolbar: its height offsets the sticky inspector, and the plate shows only while it is stuck
+  const bar = $('.vt__bar', root);
+  new ResizeObserver(() => root.style.setProperty('--vt-bar-h', `${bar.offsetHeight}px`)).observe(bar);
+  const headerH = () => parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 0;
+  let stuckRaf = 0;
+  const checkStuck = () => {
+    stuckRaf = 0;
+    const stuck = bar.getBoundingClientRect().top <= headerH() + 0.5 && scrollY > 0;
+    if (stuck === bar.classList.contains('is-stuck')) return;
+    // phones compact the stuck bar; a bottom margin keeps the space it leaves, so the cards don't jump
+    // offsetTop, not the viewport rect: scroll anchoring would shift the rect along with the change
+    const next = bar.nextElementSibling;
+    const y0 = next.offsetTop;
+    bar.style.marginBottom = '';
+    bar.classList.toggle('is-stuck', stuck);
+    if (!stuck) return;
+    // margins collapse with the layout's own top margin, so measure and correct instead of guessing
+    let m = Math.max(0, y0 - next.offsetTop + parseFloat(getComputedStyle(next).marginTop));
+    bar.style.marginBottom = `${m}px`;
+    m += y0 - next.offsetTop;
+    bar.style.marginBottom = `${Math.max(0, m)}px`;
+  };
+  addEventListener('scroll', () => (stuckRaf ||= requestAnimationFrame(checkStuck)), { passive: true });
+  // re-measure from the natural state: after the pickers are built (next frame) and on resize
+  const restick = () => {
+    bar.classList.remove('is-stuck');
+    bar.style.marginBottom = '';
+    checkStuck();
+  };
+  addEventListener('resize', () => requestAnimationFrame(restick));
+  requestAnimationFrame(restick);
   const family = (fam) => VAULT.filter((imp) => imp.family === fam);
 
   /* ── build ── */
@@ -313,16 +345,55 @@ export function initVault() {
   sheetBg.addEventListener('click', () => setSheet(false));
   addEventListener('keydown', (e) => e.key === 'Escape' && setSheet(false));
   sheetMQ.addEventListener('change', (e) => !e.matches && setSheet(false));
-  // pull the sheet down by its top edge (or from the top of its content) to dismiss
-  let dragY = null;
+  // pull the sheet down by its top edge (or from the top of its content): it follows the finger,
+  // the backdrop fades with it, and on release it either carries on down or springs back
+  let drag = null; // { y0, dy, h, vy, lastY, lastT, live }
+  const endDrag = () => {
+    insp.classList.remove('is-dragging');
+    sheetBg.classList.remove('is-dragging');
+    insp.style.removeProperty('translate');
+    sheetBg.style.removeProperty('opacity');
+    drag = null;
+  };
   insp.addEventListener('touchstart', (e) => {
+    if (!sheetOpen || e.touches.length > 1 || !(e.target.closest('.vt-insp__bar') || body.scrollTop <= 0)) return;
     const y = e.touches[0].clientY;
-    dragY = sheetOpen && (e.target.closest('.vt-insp__bar') || body.scrollTop <= 0) ? y : null;
+    drag = { y0: y, dy: 0, h: insp.offsetHeight, vy: 0, lastY: y, lastT: e.timeStamp, live: false };
   }, { passive: true });
-  insp.addEventListener('touchend', (e) => {
-    if (dragY !== null && e.changedTouches[0].clientY - dragY > 70) setSheet(false);
-    dragY = null;
-  });
+  insp.addEventListener('touchmove', (e) => {
+    if (!drag) return;
+    const y = e.touches[0].clientY;
+    const dy = y - drag.y0;
+    if (!drag.live) {
+      if (dy < -4) return void (drag = null); // pushing up: that is a scroll, not a dismiss
+      if (dy < 6) return; // ignore jitter before the gesture is clear
+      drag.live = true;
+      insp.classList.add('is-dragging');
+      sheetBg.classList.add('is-dragging');
+    }
+    const dt = Math.max(1, e.timeStamp - drag.lastT);
+    drag.vy = 0.8 * ((y - drag.lastY) / dt) + 0.2 * drag.vy; // px/ms, lightly smoothed
+    drag.lastY = y;
+    drag.lastT = e.timeStamp;
+    // past the top the sheet only gives a little, like it is held by the bottom edge
+    drag.dy = dy >= 0 ? dy : -Math.min(12, Math.sqrt(-dy) * 1.5);
+    insp.style.translate = `0 ${drag.dy}px`;
+    sheetBg.style.opacity = String(1 - Math.max(0, drag.dy) / drag.h);
+  }, { passive: true });
+  const release = () => {
+    if (!drag) return;
+    const { live, dy, h, vy } = drag;
+    if (!live) return void (drag = null);
+    const close = dy > h * 0.28 || (vy > 0.45 && dy > 24);
+    if (close) insp.classList.add('is-flung'); // continue the throw instead of the slow ease-in exit
+    endDrag(); // inline values drop, so the CSS transition starts from where the finger let go
+    if (close) {
+      setSheet(false);
+      setTimeout(() => insp.classList.remove('is-flung'), 450);
+    }
+  };
+  insp.addEventListener('touchend', release);
+  insp.addEventListener('touchcancel', release);
 
   /* ── compare ── */
   const full = () => state.cmp.length >= MAX_CMP;

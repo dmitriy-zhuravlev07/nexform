@@ -515,6 +515,13 @@
   .rs__done {
     padding: 24px 20px;
   }
+  /* full width like the submit button it replaces */
+  .rs__done .btn {
+    align-self: stretch;
+    justify-content: center;
+    height: 50px;
+    font-size: 15px;
+  }
 }
 
 /* mid-width desktops: the default columns leave no room for the hand, so the form narrows

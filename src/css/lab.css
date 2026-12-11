@@ -70,26 +70,6 @@
   color: transparent;
   -webkit-text-stroke: 1px rgb(255 255 255 / 0.1);
 }
-.lb__bgline {
-  position: absolute;
-  background: var(--line);
-}
-.lb__bgline--h {
-  left: 0;
-  right: 0;
-  top: 54%;
-  height: 1px;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 15% 50%, transparent 70%);
-  mask: linear-gradient(90deg, transparent, #000 15% 50%, transparent 70%);
-}
-.lb__bgline--v {
-  top: 0;
-  bottom: 0;
-  left: 41%;
-  width: 1px;
-  -webkit-mask: linear-gradient(transparent, #000 25% 75%, transparent);
-  mask: linear-gradient(transparent, #000 25% 75%, transparent);
-}
 .lb__cross {
   position: absolute;
 }
@@ -1011,6 +991,17 @@
     display: none;
   }
 }
+@media (max-width: 600px) {
+  /* the coords tag is hidden here, so the live tag takes its corner and leaves the faces clear */
+  .lb__visual-rec {
+    left: auto;
+    top: auto;
+    right: 24px;
+    bottom: 24px;
+    padding: 3px 7px;
+    font-size: 9px;
+  }
+}
 
 /* ───── slider helpers (phones only) ───── */
 .lb-team__nav {
@@ -1072,11 +1063,15 @@
   }
   .lb-rip {
     flex: 0 0 auto;
-    width: min(72vw, 290px);
+    width: min(84vw, 340px); /* room for the three stat columns; the next card still peeks in */
     scroll-snap-align: start;
   }
   .lb-rip__media {
     aspect-ratio: 1 / 1;
+  }
+  /* portraits are 4:5: crop the square from the bottom so heads stay whole */
+  .lb-rip__media img {
+    object-position: 50% 0%;
   }
   .lb-rip__name {
     font-size: 26px;

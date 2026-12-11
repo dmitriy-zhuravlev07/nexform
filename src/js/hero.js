@@ -135,11 +135,18 @@ function initTicker(hero) {
   track.innerHTML += track.innerHTML; // two copies for seamless loop
   if (reduceMotion) return;
   const loop = gsap.to(track, { xPercent: -50, duration: 32, ease: 'none', repeat: -1 });
+  // scroll speeds the marquee up, then it eases back. One tween per scroll update, and the next update
+  // overwrites it together with its pending ease-back (no pile of delayed tweens while scrolling)
+  const settle = () => gsap.to(loop, { timeScale: 1, duration: 1.2 });
   ScrollTrigger.create({
+    trigger: track,
+    start: 'top bottom',
+    end: 'bottom top',
+    onToggle: (self) => loop.paused(!self.isActive), // nothing to move while it is off screen
     onUpdate: (self) => {
+      if (!self.isActive) return;
       const v = gsap.utils.clamp(-6, 6, self.getVelocity() / 300);
-      gsap.to(loop, { timeScale: 1 + Math.abs(v), duration: 0.2, overwrite: true });
-      gsap.to(loop, { timeScale: 1, duration: 1.2, delay: 0.2 });
+      gsap.to(loop, { timeScale: 1 + Math.abs(v), duration: 0.2, overwrite: true, onComplete: settle });
     },
   });
 }
@@ -158,9 +165,13 @@ function initAssets(root) {
 /* ───── ambient motion ───── */
 function initAmbient(hero) {
   if (reduceMotion) return;
-  gsap.to($('[data-ring-arc]', hero), { rotation: 360, svgOrigin: '50 50', duration: 18, ease: 'none', repeat: -1 });
-  gsap.to($('[data-ring-arc2]', hero), { rotation: -360, svgOrigin: '50 50', duration: 11, ease: 'none', repeat: -1 });
-  gsap.to('.hero__marks .cross', { rotation: 90, duration: 0.4, ease: 'power2.inOut', stagger: { each: 0.6, repeat: -1, repeatDelay: 4 } });
+  const ambient = [
+    gsap.to($('[data-ring-arc]', hero), { rotation: 360, svgOrigin: '50 50', duration: 18, ease: 'none', repeat: -1 }),
+    gsap.to($('[data-ring-arc2]', hero), { rotation: -360, svgOrigin: '50 50', duration: 11, ease: 'none', repeat: -1 }),
+    gsap.to('.hero__marks .cross', { rotation: 90, duration: 0.4, ease: 'power2.inOut', stagger: { each: 0.6, repeat: -1, repeatDelay: 4 } }),
+  ];
+  // endless SVG rotations repaint every frame: run them only while the hero is on screen
+  ScrollTrigger.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: (s) => ambient.forEach((t) => t.paused(!s.isActive)) });
 
   // pointer parallax
   if (finePointer) {

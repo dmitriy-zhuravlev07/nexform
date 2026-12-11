@@ -112,9 +112,12 @@ function initScrambleOnView() {
 // a transform or filter turns an element into the containing block of its position:fixed
 // descendants (ScrollTrigger pins, the vault dock and bottom sheet), which would make them jump;
 // so the shake only lands on blocks of <main> that hold nothing fixed at that moment
+// Only the few things that can be fixed inside <main> are checked: computing the style of every
+// element of the page caused a visible hitch on phones each time a drop fired.
+const FIXED_CANDIDATES = '.pin-spacer > *, .vt-dock, .vt-insp, .vt-sheet-bg';
 const isFixed = (el) => getComputedStyle(el).position === 'fixed';
 const shakeTargets = (main) =>
-  main ? [...main.children].filter((el) => !isFixed(el) && ![...el.querySelectorAll('*')].some(isFixed)) : [];
+  main ? [...main.children].filter((el) => !(el.matches(FIXED_CANDIDATES) && isFixed(el)) && ![...el.querySelectorAll(FIXED_CANDIDATES)].some(isFixed)) : [];
 
 function initSignalDrop() {
   if (reduceMotion) return;

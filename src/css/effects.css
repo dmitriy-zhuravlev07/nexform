@@ -19,6 +19,18 @@ main {
   background-size: 256px 256px;
   animation: noise 0.6s steps(6) infinite;
 }
+/* touch screens: a 4x-viewport layer is a lot of GPU memory at DPR 3; the jitter (max 8% of the
+   layer) still never shows an edge with a 10% bleed */
+@media (pointer: coarse) {
+  .fx-noise {
+    inset: -10%;
+  }
+  /* big photos that scale with the scroll: keep one raster instead of re-drawing them every frame */
+  .hero__visual,
+  .lb__visual img {
+    will-change: transform;
+  }
+}
 @keyframes noise {
   0% { transform: translate(0, 0); }
   20% { transform: translate(-7%, 4%); }
@@ -86,6 +98,13 @@ h2 .tex {
 }
 main > .is-dropping {
   filter: url(#fx-rgb);
+}
+/* touch screens: the SVG filter covers whole (often several screens tall) sections at DPR 3,
+   which stalls the frame; the shake and the colour bars carry the glitch on their own */
+@media (pointer: coarse) {
+  main > .is-dropping {
+    filter: none;
+  }
 }
 
 /* ───────────── Cursor ───────────── */

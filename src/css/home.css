@@ -550,15 +550,15 @@
 @media (max-width: 760px) {
   /* the arm reaches in from the top-right corner: shoulder under the header, fingertips past the left edge */
   .hero {
-    --arm-w: 150vw;
-    --arm-x: -15vw;
+    --arm-w: 130vw;
+    --arm-x: -9vw; /* palm stays at ~28vw from the left, as with the old 150vw arm */
     --arm-y: -136px;
   }
   .hero__word {
     top: 26%;
   }
   .hero__ring {
-    width: 82vw;
+    width: 71vw;
   }
   .callout,
   .hero__side,
