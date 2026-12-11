@@ -191,7 +191,7 @@
   aspect-ratio: 1;
   bottom: 4.6%;
   translate: 0 50%;
-  transform: scaleY(0.2);
+  scale: 1 0.2; /* not transform: the CSS minifier drops `translate` when both sit in one rule */
   pointer-events: none;
 }
 .cw__platform svg {

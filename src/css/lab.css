@@ -169,7 +169,10 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #000;
-  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+  /* chamfered frame; --cut lifts the bottom edge for the intro wipe (lab.js) */
+  --cut: 0%;
+  --y: calc(100% - var(--cut));
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% min(28px, var(--y)), 100% var(--y), 28px var(--y), 0 max(0px, var(--y) - 28px));
 }
 .lb__visual img {
   width: 100%;

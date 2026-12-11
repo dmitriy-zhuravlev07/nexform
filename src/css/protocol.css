@@ -193,7 +193,7 @@
   height: 5px;
   translate: -50% -50%;
   background: var(--accent);
-  transform: rotate(45deg);
+  rotate: 45deg; /* not transform: the CSS minifier drops `translate` when both sit in one rule */
 }
 
 .pr__flash {

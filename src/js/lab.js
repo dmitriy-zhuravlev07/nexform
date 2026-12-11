@@ -379,7 +379,8 @@ function initHero(root) {
 
   gsap.from('.lb__title .line > span', { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.12, delay: 0.1 });
   gsap.from('.lb__intro .hud-label, .lb__lead, .lb__intro .lb__ctas > *', { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out', stagger: 0.08, delay: 0.35 });
-  gsap.from(fig, { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'power4.inOut', delay: 0.15 });
+  // wipe via --cut: the frame is a polygon, and inset() → polygon() can't be tweened (it jumped at the end)
+  gsap.from(fig, { '--cut': '100%', duration: 0.9, ease: 'power3.out', delay: 0.1 });
   gsap.from('.lb__meta > div', { opacity: 0, y: 14, duration: 0.6, stagger: 0.06, delay: 0.6 });
   gsap.from('.lb__bg > *', { opacity: 0, duration: 1.2, stagger: 0.08, delay: 0.3 });
   // cold-storage band: image drifts slower than the page, copy rises in
