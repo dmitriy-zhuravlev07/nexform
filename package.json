@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "NEXFORM: concept multi-page site for a fictional cyber-implant brand (Vite, vanilla JS, GSAP, Lenis).",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

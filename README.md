@@ -11,7 +11,7 @@
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![GSAP](https://img.shields.io/badge/GSAP-3-0AE448?style=flat-square&logo=greensock&logoColor=black)
 ![Lenis](https://img.shields.io/badge/Lenis-smooth%20scroll-111111?style=flat-square)
-![License: MIT](https://img.shields.io/badge/code-MIT-e6ff2e?style=flat-square)
+![All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-e6ff2e?style=flat-square)
 
 ![NEXFORM home page: hero with the Helix Arm render, live telemetry and the Drop 01 countdown](docs/screenshots/hero.webp)
 
@@ -137,6 +137,4 @@ The site targets current evergreen browsers (Chrome, Edge, Firefox and Safari, l
 
 ## License
 
-The **source code** is released under the [MIT License](LICENSE).
-
-The **NEXFORM name, logo, copy and visual assets** (renders and photos in `public/assets/` and `docs/`) were created for this project and are **not** covered by the MIT License. All rights are reserved. Please do not reuse them in your own projects.
+[All rights reserved](LICENSE) for the original NEXFORM source code, name, logo, copy, and visual assets.
