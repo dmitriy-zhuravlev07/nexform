@@ -3,7 +3,7 @@ import { resolve, join } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 
 const root = import.meta.dirname;
-const FALLBACK_SITE_URL = 'https://nexform.example';
+const FALLBACK_SITE_URL = 'https://nexform.dzlabs.workers.dev';
 
 // unknown page routes get 404.html (with a real 404 status), in dev and in `vite preview`,
 // the way a static host serves it in production
@@ -46,7 +46,7 @@ function notFoundPage() {
 
 // multi-page static build: every page is its own HTML entry
 export default defineConfig(({ mode }) => {
-  // %VITE_SITE_URL% in the page heads: .env wins; a fresh clone without one gets the placeholder
+  // %VITE_SITE_URL% in the page heads: .env wins; a build without one (e.g. on Cloudflare) gets the live address
   // instead of a literal "%VITE_SITE_URL%" in canonical / Open Graph tags
   process.env.VITE_SITE_URL ||= loadEnv(mode, root, 'VITE_').VITE_SITE_URL || FALLBACK_SITE_URL;
 

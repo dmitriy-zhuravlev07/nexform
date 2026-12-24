@@ -86,7 +86,7 @@ cp .env.example .env
 VITE_SITE_URL=https://your-domain.com
 ```
 
-Without a `.env` the build falls back to the placeholder `https://nexform.example`.
+Without a `.env` the build uses the live address, `https://nexform.dzlabs.workers.dev`.
 
 ### Deployment
 
