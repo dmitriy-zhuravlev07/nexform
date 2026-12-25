@@ -90,15 +90,24 @@
   --border: var(--line-2);
   --ink: var(--text);
 }
-.btn--ghost:hover,
 .btn--ghost:focus-visible {
   --border: var(--accent);
   --ink: var(--accent);
 }
-.btn--primary:hover,
 .btn--primary:focus-visible {
   --fill: var(--bg);
   --ink: var(--accent);
+}
+/* real hover only: on touch it sticks after a tap, and the pressed look (press.css) would never let go */
+@media (hover: hover) {
+  .btn--ghost:hover {
+    --border: var(--accent);
+    --ink: var(--accent);
+  }
+  .btn--primary:hover {
+    --fill: var(--bg);
+    --ink: var(--accent);
+  }
 }
 
 /* keyboard focus on cut shapes: clip-path cuts the regular outline away, so the focus

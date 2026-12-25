@@ -37,6 +37,7 @@ function initFinePrint() {
     duration: 0.8,
     ease: 'power3.out',
     stagger: { each: 0.07, grid: 'auto', from: 'start' },
+    clearProps: 'transform', // GSAP also pins translate inline, which would block the hover lift
     scrollTrigger: { trigger: '.fp__grid', start: 'top 80%', once: true },
   });
 }

@@ -125,7 +125,8 @@
   isolation: isolate;
   padding: 18px 22px 24px;
   clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
-  transition: transform 0.3s var(--ease-out);
+  /* translate, not transform: GSAP slides the cards in on transform, and a transition there left them stuck 40px low */
+  transition: translate 0.3s var(--ease-out);
 }
 .warn[data-lvl="high"] { --k: var(--danger); }
 .warn[data-lvl="low"] { --k: var(--ok); }
@@ -149,7 +150,7 @@
 }
 .warn:hover {
   --border: var(--k);
-  transform: translateY(-3px);
+  translate: 0 -3px;
 }
 .warn__top {
   display: flex;

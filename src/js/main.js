@@ -26,6 +26,7 @@ import '../css/map.css';
 import '../css/text.css';
 import '../css/transit.css';
 import '../css/notfound.css';
+import '../css/press.css'; // last: pressed states win over hover / selected ones
 
 import { initScroll } from './scroll.js';
 import { initTransit } from './transit.js';
@@ -73,6 +74,9 @@ const PAGE_INITS = {
 document.documentElement.classList.add('is-ready'); // styles are in: show the page (see the guard in each <head>)
 run(initScroll, initTransit); // initTransit after initScroll: its in-page anchor handler must see clicks first
 run(initCursor, initHeader, ...(PAGE_INITS[page] ?? []), initFooter);
+
+// iOS Safari only applies :active (press.css) when the page listens for touches
+document.addEventListener('touchstart', () => {}, { passive: true });
 
 // wait for fonts so measurements (button widths, scramble) are right
 document.fonts.ready.then(() => run(initFx, runBoot));

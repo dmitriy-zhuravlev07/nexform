@@ -341,9 +341,12 @@ function initTeam(root) {
     if (max <= 0) return;
     const t = el.scrollLeft / max;
     bar.style.transform = `scaleX(${(1 + t * (cards.length - 1)) / cards.length})`;
-    idx.textContent = pad(Math.round(t * (cards.length - 1)) + 1);
+    const on = Math.round(t * (cards.length - 1));
+    idx.textContent = pad(on + 1);
+    cards.forEach((c, i) => c.classList.toggle('is-active', i === on)); // lit like on hover (phones only, see lab.css)
   };
   el.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync); // rotating a phone can turn the grid into the slider
   sync();
 
   // missing portrait → logo placeholder

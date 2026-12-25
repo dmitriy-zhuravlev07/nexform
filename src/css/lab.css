@@ -737,9 +737,6 @@
   display: flex;
   flex-direction: column;
 }
-.lb-rip:hover {
-  --border: rgb(var(--accent-rgb) / 0.7);
-}
 .lb-rip__media {
   position: relative;
   margin: 10px 10px 0;
@@ -754,9 +751,25 @@
   filter: grayscale(0.85) contrast(1.1) brightness(0.85);
   transition: filter 0.5s, transform 0.8s var(--ease-out);
 }
-.lb-rip:hover .lb-rip__media img {
-  filter: none;
-  transform: scale(1.04);
+/* lit card: under the pointer, or (phones) the one the slider has stopped on.
+   There a tap must not light a second card, so hover needs a real pointer */
+@media (hover: hover), (min-width: 761px) {
+  .lb-rip:hover {
+    --border: rgb(var(--accent-rgb) / 0.7);
+  }
+  .lb-rip:hover .lb-rip__media img {
+    filter: none;
+    transform: scale(1.04);
+  }
+}
+@media (max-width: 760px) {
+  .lb-rip.is-active {
+    --border: rgb(var(--accent-rgb) / 0.7);
+  }
+  .lb-rip.is-active .lb-rip__media img {
+    filter: none;
+    transform: scale(1.04);
+  }
 }
 .lb-rip__media::after {
   content: "";

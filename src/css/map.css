@@ -555,10 +555,12 @@
 .mp__zoom button[data-reset] {
   font-size: 10px;
 }
-.mp__zoom button:hover {
-  position: relative;
-  color: var(--accent);
-  border-color: var(--accent);
+@media (hover: hover) {
+  .mp__zoom button:hover {
+    position: relative;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
 }
 /* ───── responsive ───── */
 @media (max-height: 960px) and (min-width: 901px) {
@@ -721,6 +723,20 @@
   }
   .mp-card {
     margin-top: 0;
+  }
+  /* the facts table runs edge to edge; its text stays on the card's 24px margin */
+  .mp-card__info {
+    margin-inline: -24px;
+    border-left: 0;
+  }
+  .mp-card__info > div {
+    padding: 10px 16px 11px;
+  }
+  .mp-card__info > div:nth-child(odd) {
+    padding-left: 24px;
+  }
+  .mp-card__info > div:nth-child(even) {
+    border-right: 0;
   }
   .mp-card__ctas {
     display: grid;

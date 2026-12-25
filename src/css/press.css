@@ -1,0 +1,192 @@
+/* ───────────── Pressed states (touch) ─────────────
+   Replaces the browser's own tap highlight (switched off in base.css). One language everywhere:
+   the control lights up accent the moment it is touched and fades back on release.
+   - cut shapes: the corners bite deeper; solid buttons also swap fill and ink
+   - framed controls: accent frame, accent ink, dark accent plate
+   - rows and text links: accent ink, rows get a tint too
+   - "remove" controls: the same, in danger red
+   Loaded last, so it wins over hover / selected rules of the same weight. */
+@media (any-pointer: coarse) {
+  :root {
+    --press-fill: #1d200e; /* accent over --bg, opaque: chamfer borders sit right under the fill */
+    --press-tint: rgb(var(--accent-rgb) / 0.1);
+  }
+
+  /* light up at once; the release keeps each control's own transition */
+  :is(a, button, summary, li[role="option"], .chip, .check, .mp-pin):active,
+  :is(a, button, summary, .chip, .check, .mp-pin):active :is(span, b, i, svg),
+  :is(a, button, summary):active::before,
+  :is(a, button, summary):active::after {
+    transition-duration: 0s;
+  }
+
+  /* ───── solid buttons ───── */
+  .btn:active {
+    --c: 18px;
+    color: var(--ink);
+  }
+  .btn--sm:active {
+    --c: 14px;
+  }
+  .btn--primary:active {
+    --fill: var(--press-fill);
+    --ink: var(--accent);
+  }
+  .btn--ghost:active {
+    --fill: var(--accent);
+    --border: var(--accent);
+    --ink: var(--bg);
+  }
+  .btn:active .btn__stripes {
+    opacity: 1;
+  }
+  .vt-insp__actions .btn[aria-pressed="true"]:active {
+    --fill: #22090e;
+    --border: var(--danger);
+    --ink: var(--danger);
+  }
+
+  /* ───── cut cards ───── */
+  .tx__jump-card:active,
+  .im__rung:active,
+  .im__mini:active,
+  .slot:active .slot__box,
+  .card:has(a:active),
+  .vt-slot:has(.vt-slot__btn:active) {
+    --c: 24px;
+    --border: var(--accent);
+    --fill: var(--press-fill);
+  }
+  .slot:active .slot__sys,
+  .card:has(a:active) .card__link,
+  .vt-slot:has(.vt-slot__btn:active) .vt-slot__name {
+    color: var(--accent);
+  }
+
+  /* ───── framed controls ───── */
+  .header .burger:active,
+  button.key:active,
+  .vt-chip:active,
+  .vt-mode:active,
+  .vt-slot__cmp:active:not(:disabled),
+  .vt-dock__exit:active,
+  .tx-filter button:active,
+  .mp__filters button:active,
+  .mp__zoom button:active,
+  .lb-file:active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background-color: var(--press-fill);
+  }
+  button.key:active {
+    opacity: 1;
+  }
+  .vt-chip:active sup,
+  .lb-file:active .lb-file__id {
+    color: inherit;
+  }
+  .mp__zoom button:active {
+    position: relative; /* the shared edge belongs to the pressed button */
+  }
+  .vt-pick:has(.vt-pick__btn:active) {
+    border-color: var(--accent);
+    background-color: var(--press-fill);
+  }
+
+  /* form chips and the consent box draw their own frames */
+  .chip:active span {
+    --bc: var(--accent);
+    color: var(--accent);
+    background-color: var(--press-fill);
+  }
+  .check:active:not(:has(a:active)) .check__box {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  /* ───── "remove" controls ───── */
+  .vt-slot.is-cmp .vt-slot__cmp:active,
+  .vt-cmp__x:active,
+  .vt-dock__item button:active {
+    color: var(--danger);
+    border-color: var(--danger);
+    background-color: #22090e;
+  }
+
+  /* ───── rows ───── */
+  .mp-row:active,
+  .mp__drop:active,
+  .lg__tab:active,
+  .vt-tier:active,
+  .vt-cmp__empty:active,
+  .vt-pick__menu li:active,
+  .tx__toc-drop:active,
+  .tx__toc > a:active,
+  .tx-faq summary:active,
+  .nf__routes a:active,
+  .mnav__main a:active,
+  .mnav__more a:active {
+    color: var(--accent);
+    background-color: var(--press-tint);
+  }
+  .mp-row:active .mp-row__code,
+  .lg__tab:active .lg__tab-idx,
+  .vt-tier:active b,
+  .vt-cmp__empty:active span,
+  .tx__toc > a:active span,
+  .nf__routes a:active .mono,
+  .mnav__main a:active .mono {
+    color: inherit;
+  }
+  .lg__tab:active {
+    border-top-color: var(--accent);
+  }
+  .nf__routes a:active,
+  .mnav__main a:active,
+  .mnav__more a:active {
+    border-bottom-color: var(--accent);
+  }
+  .tx-faq summary:active::after {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .vt-insp__bar:active .vt-insp__grab {
+    width: 64px;
+    background: var(--accent);
+  }
+
+  /* ───── text links ───── */
+  .brand:active .brand__word,
+  .brand:active .brand__mark,
+  .nav__link:active,
+  .boot__skip:active,
+  .im__crumbs a:active,
+  .ft__col a:active,
+  .ft__up:active,
+  .check a:active,
+  .tx-log-e__meta a:active,
+  .lb-doc__foot button:active,
+  .vt-insp__line-cmp:active {
+    color: var(--accent);
+  }
+  .check a:active,
+  .vt-insp__line-cmp:active {
+    border-color: var(--accent);
+  }
+  .tx-log-e__meta a:active {
+    text-decoration: underline;
+  }
+
+  /* ───── map pins ───── */
+  .mp-pin:active .mp-pin__head {
+    scale: 1.05;
+    background: var(--pc);
+  }
+  .mp-pin:active .mp-pin__head i {
+    background: var(--bg);
+    box-shadow: none;
+  }
+  .mp-pin:active .mp-pin__label {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--pc);
+  }
+}

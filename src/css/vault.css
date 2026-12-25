@@ -398,9 +398,11 @@
   color: var(--text);
   border-color: var(--muted);
 }
-.vt-slot.is-cmp .vt-slot__cmp:hover {
-  color: var(--danger);
-  border-color: var(--danger);
+@media (hover: hover) {
+  .vt-slot.is-cmp .vt-slot__cmp:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }
 /* plus turns into a minus */
 .vt-slot.is-cmp .vt-slot__cmp i::after {
@@ -782,9 +784,11 @@
   --fill: #16181a;
   --ink: var(--text);
 }
-.vt-insp__actions .btn[aria-pressed="true"]:hover {
-  --border: var(--danger);
-  --ink: var(--danger);
+@media (hover: hover) {
+  .vt-insp__actions .btn[aria-pressed="true"]:hover {
+    --border: var(--danger);
+    --ink: var(--danger);
+  }
 }
 .vt-insp__actions .btn[aria-disabled="true"] {
   opacity: 0.3;
