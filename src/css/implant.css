@@ -732,6 +732,9 @@
 .im__log-img {
   position: relative;
   overflow: hidden;
+  /* the photo stays inside the block's outline, cut corner included */
+  margin: 1px;
+  clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c));
 }
 .im__log-img img {
   position: absolute;

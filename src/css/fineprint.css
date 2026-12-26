@@ -207,7 +207,7 @@
 /* ───── redacted clause ───── */
 .fp__clause {
   position: relative;
-  margin-top: 72px;
+  margin-top: 40px;
   max-width: 980px;
   font-size: 12px;
   line-height: 2.1;
@@ -238,6 +238,10 @@
   }
 }
 @media (max-width: 900px) {
+  /* the reserve section below brings its own 84px to clear the header */
+  .fp {
+    padding-bottom: 40px;
+  }
   .fp__tapes {
     height: 110px;
   }
@@ -309,6 +313,9 @@
   }
   .fp__inner {
     padding-top: 36px;
+  }
+  .fp__clause {
+    margin-top: 24px;
   }
   .fp__doc {
     margin-top: 28px;
